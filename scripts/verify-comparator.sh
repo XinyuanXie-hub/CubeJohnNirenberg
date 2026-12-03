@@ -20,6 +20,7 @@ trap 'rm -f "$config"' EXIT
 python3 - "$prefix" "$config" <<'PY'
 import json
 import pathlib
+import subprocess
 import sys
 
 prefix, output = sys.argv[1:]
@@ -31,7 +32,22 @@ config["external_kernels"] = {
     "con-ron": [f"{prefix}/bin/con-ron"],
 }
 pathlib.Path(output).write_text(json.dumps(config))
+
+# Restore the Mathlib cache for the imports used by the project sources.
+sources = [pathlib.Path("Challenge.lean"), pathlib.Path("Solution.lean")]
+sources.extend(sorted(pathlib.Path("CubeJohnNirenberg").rglob("*.lean")))
+headers = json.loads(subprocess.check_output(["lean", "--deps-json", *sources]))["imports"]
+errors = [error for header in headers for error in header["errors"]]
+if errors:
+    raise SystemExit("\n".join(errors))
+imports = {
+    entry["module"]
+    for header in headers
+    for entry in header["result"]["imports"]
+}
+mathlib_imports = sorted(name for name in imports if name == "Mathlib" or name.startswith("Mathlib."))
+if mathlib_imports:
+    subprocess.run(["lake", "exe", "cache", "get", *mathlib_imports], check=True)
 PY
 
-lake exe cache get
 lake comparator --config "$config"

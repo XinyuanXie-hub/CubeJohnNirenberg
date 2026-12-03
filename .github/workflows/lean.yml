@@ -20,11 +20,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Set up Lean and restore Mathlib cache
+      - name: Set up Lean
         uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           auto-config: false
           build: false
+          use-github-cache: false
+          use-mathlib-cache: false
       - name: Install bubblewrap and configure user namespaces
         run: |
           sudo apt-get update -qq
