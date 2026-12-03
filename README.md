@@ -1,6 +1,6 @@
 # The dimension-free John–Nirenberg inequality on cubes
 
-This project formalizes the cube inequalities in Theorems 1 and 2 and the finite-termination conclusion of Theorem 5 in Xinyuan Xie’s research draft *The John–Nirenberg inequality is dimension-free*, November 29, 2026. [Research draft (PDF)](docs/john_nirenberg_dimension_independent.pdf)
+This project formalizes the cube inequalities in Theorems 1 and 2 and the finite-termination conclusion of Theorem 5 in Xinyuan Xie’s research draft *The John–Nirenberg inequality is dimension-free*, November 29, 2026. [Research draft (PDF)](docs/john_nirenberg_dimension_independent.pdf) · [One-page exposition (PDF)](docs/john-nirenberg-exposition.pdf)
 
 ## Mathematical statements
 
