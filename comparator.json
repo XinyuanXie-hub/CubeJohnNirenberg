@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CubeJohnNirenberg.theorem1",
+    "CubeJohnNirenberg.theorem4",
+    "CubeJohnNirenberg.algorithmC_terminates"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

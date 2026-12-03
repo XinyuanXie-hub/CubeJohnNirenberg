@@ -1,0 +1,38 @@
+# Fill in the placeholders after Comparator passes.
+project:
+  name: "CubeJohnNirenberg"
+  description: "Verification that Algorithm C finds a balanced subcube for every admissible measurable three-set partition in positive dimension and the cube John–Nirenberg inequality holds with prefactor 2 and rate 2⁻⁷⁵⁹/(43e), as shown in the source."
+  authors: []
+  license: "Apache-2.0"
+  responsible_maintainers: []
+
+classification:
+  arxiv: ["math.CA"]
+
+sources:
+  - title: "The John–Nirenberg inequality on cubes and balls"
+    authors: []
+    id: "john_nirenberg_dimension_independent.tex"
+    relationship: "formalizes"
+  - title: "Cube selection on a 2,3,5,7 grid"
+    authors: []
+    id: "cube_selection_2357.tex"
+    relationship: "formalizes"
+  - title: "Algorithm C. Selection of a subcube"
+    authors: []
+    id: "cube_selection_algorithm.tex"
+    relationship: "formalizes"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        AI agents drafted and revised the Lean statement, implemented
+        the proof, and ran verification under human direction.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The project owner reviewed and approved the statement and definitions
+    before proof development. The solution passed Comparator with Lean,
+    NanoDa, and con-ron.
