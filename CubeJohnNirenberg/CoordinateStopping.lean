@@ -1,6 +1,6 @@
 module
 
-public import CubeJohnNirenberg.MarkedEnergy
+public import CubeJohnNirenberg.ProductEstimate
 public import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic
 

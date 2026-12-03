@@ -56,10 +56,52 @@ theorem run_eq_stages (M : ℝ) (Q : Cube n) (E F G : Set (Fin n → ℝ)) (K : 
     run M Q E F G K = if K = 0 then none else
       if cutoff M / 2 ≤ density (smaller Q E F ∪ G) Q then some Q else
       (List.range K).findSome? fun j => stageResult M Q E F G (j+1) := by
-  rw [run_eq_searchThrough]
-  by_cases h : density E Q ≤ density F Q <;>
-    simp only [searchThrough, stageResult, primary, smaller, larger, h, ↓reduceIte,
-      fromKept, refined, listedSet, listedChildren, cutoff, Balanced, requiredDensity] <;> rfl
+  have order : (if density E Q ≤ density F Q then (E, F) else (F, E)) =
+      (smaller Q E F, larger Q E F) := by
+    by_cases h : density E Q ≤ density F Q <;> simp [smaller, larger, h]
+  unfold run
+  by_cases hK : K = 0
+  · simp [hK]
+  simp only [hK, ↓reduceIte, order, cutoff, Id.run, Bind.bind, Pure.pure]
+  split <;> rename_i hroot
+  · exact (ite_eq_left hroot).symm
+  erw [ite_eq_right hroot]
+  let fs := primary M Q E F G
+  let first := fromKept M E F
+  let candidate (f : Family n) (s : List ℕ+) := first (refined M (larger Q E F) f s)
+  let familyResult (k : ℕ) (f : Family n) :=
+    if (listedChildren (larger Q E F) f).isEmpty then none
+    else (refinementSequences f.arity k).findSome? (candidate f)
+  trans (List.range' 1 K).findSome? (stageResult M Q E F G)
+  · rw [LoopProof.find_loop (List.range' 1 K) (stageResult M Q E F G) _ ?stage]
+    · cases (List.range' 1 K).findSome? (stageResult M Q E F G) <;> rfl
+    case stage =>
+      intro k _
+      change _ = LoopProof.next ((first (fs k)).orElse fun _ => (fs k).findSome? (familyResult k))
+      cases hw : first (fs k) <;>
+        dsimp only [first, fs, primary, fromKept, Balanced, cutoff, requiredDensity] at hw <;> erw [hw]
+      case some => rfl
+      case none =>
+        simp only [Option.orElse_none]
+        erw [LoopProof.find_loop (fs k) (familyResult k) _ ?family]
+        · cases (fs k).findSome? (familyResult k) <;> rfl
+        case family =>
+          intro f _
+          by_cases he : (listedChildren (larger Q E F) f).isEmpty
+          · simp only [familyResult, he, ↓reduceIte]
+            dsimp only [listedChildren] at he
+            simp only [he, ↓reduceIte]; rfl
+          · simp only [familyResult, he]
+            dsimp only [listedChildren] at he
+            simp only [he]
+            rw [LoopProof.find_loop (refinementSequences f.arity k) (candidate f) _ ?schedule]
+            · cases (refinementSequences f.arity k).findSome? (candidate f) <;> rfl
+            case schedule =>
+              intro s _
+              cases hs : candidate f s <;>
+                dsimp only [candidate, first, refined, fromKept, listedSet, listedChildren,
+                  Balanced, cutoff, requiredDensity] at hs <;> erw [hs] <;> rfl
+  · simp only [List.range'_eq_map_range, List.findSome?_map, Function.comp_def, Nat.add_comm 1]
 
 theorem fromKept_isSome (M : ℝ) (E F : Set (Fin n → ℝ)) (fs : List (Family n)) :
     (fromKept M E F fs).isSome ↔ ∃ f ∈ fs, ∃ W ∈ f.kept, Balanced M E F W := by

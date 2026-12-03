@@ -24,40 +24,96 @@ def oldIndex {b p : ℕ} (v : Fin p) (j : Fin b) : Fin b :=
 noncomputable def gridAverage {b p : ℕ} (f : Fin b → ℝ) (v : Fin p) : ℝ :=
   (∑ j : Fin b, f (oldIndex v j)) / b
 
-/-- The sign distinguishes the left and right whole old cells and the old
-cell cut in half. -/
-private def halfSign {b : ℕ} (i : Fin b) : ℝ :=
-  if 2*i.val+1 < b then 1 else if 2*i.val+1 = b then 0 else -1
+private def middle (b : ℕ) (hb : 0 < b) : Fin b :=
+  ⟨b/2, Nat.div_lt_self hb (by decide)⟩
 
-private theorem half_sign_bound {b : ℕ} (i : Fin b) : |halfSign i| ≤ 1 := by
-  unfold halfSign
-  split
-  · norm_num
-  · split <;> norm_num
-
-private theorem half_sign_weights {b : ℕ} (hb : b ∈ ([3,5,7] : List ℕ)) (φ : ℝ → ℝ) :
-    (∑ i : Fin b, (1/(b:ℝ))*φ (halfSign i)) =
-      (((b:ℝ)-1)/b)/2 * (φ 1 + φ (-1)) + (1-((b:ℝ)-1)/b)*φ 0 := by
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
+/-- The Dirichlet energy of the two halves, rescaled by 2b. A whole old
+cell has edge weight two. The middle old cell has an edge of weight one
+to each of the two output averages. -/
+private theorem half_loss {b : ℕ} (hb : b ∈ ([3,5,7] : List ℕ)) (hb₀ : 0 < b)
+    (f : Fin b → ℝ) :
+    let c := middle b hb₀
+    let l := gridAverage f (0 : Fin 2)
+    let r := gridAverage f (1 : Fin 2)
+    2*(b:ℝ)*((∑ i, (f i)^2)/b - (∑ v : Fin 2, (gridAverage f v)^2)/2) =
+      2*(∑ i with i < c, (f i-l)^2) + (l-f c)^2 + (f c-r)^2 +
+      2*(∑ i with c < i, (f i-r)^2) := by
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
   rcases hb with rfl | rfl | rfl <;>
-    norm_num [Fin.sum_univ_succ,halfSign] <;> ring
+    norm_num [middle,gridAverage,oldIndex,sum_filter,Fin.sum_univ_succ] <;> ring
 
-/-- When q=2 and the old arity is odd, the first two new cell averages
-satisfy the required norm bound even when all old cuts are present. -/
+/-- Two vertices in opposite halves can be joined through the middle
+old cell. The four edge resistances, in units of b, are 1, 2, 2, 1. -/
+private theorem half_diameter {b : ℕ} (c i j : Fin b) (f : Fin b → ℝ) (l r : ℝ) :
+    (f i-f j)^2 ≤ 3*(2*(∑ k with k<c, (f k-l)^2) + (l-f c)^2 +
+      (f c-r)^2 + 2*(∑ k with c<k, (f k-r)^2)) := by
+  wlog hij : i ≤ j generalizing i j
+  · simpa only [show (f i-f j)^2=(f j-f i)^2 by ring] using this j i (by omega)
+  let L := ∑ k with k<c, (f k-l)^2
+  let R := ∑ k with c<k, (f k-r)^2
+  change _ ≤ 3*(2*L+(l-f c)^2+(f c-r)^2+2*R)
+  have hL : 0 ≤ L := sum_nonneg fun _ _ => sq_nonneg _
+  have hR : 0 ≤ R := sum_nonneg fun _ _ => sq_nonneg _
+  have left (k : Fin b) (h : k<c) : (f k-l)^2 ≤ L :=
+    single_le_sum (fun a _ => sq_nonneg (f a-l)) (mem_filter.mpr ⟨mem_univ _,h⟩)
+  have right (k : Fin b) (h : c<k) : (f k-r)^2 ≤ R :=
+    single_le_sum (fun a _ => sq_nonneg (f a-r)) (mem_filter.mpr ⟨mem_univ _,h⟩)
+  by_cases hj : j < c
+  · nlinarith only [left i (hij.trans_lt hj), left j hj,hL,hR,sq_nonneg (f i+f j-2*l),
+      sq_nonneg (l-f c),sq_nonneg (f c-r)]
+  by_cases hi : c < i
+  · nlinarith only [right i hi,right j (hi.trans_le hij),hL,hR,sq_nonneg (f i+f j-2*r),
+      sq_nonneg (l-f c),sq_nonneg (f c-r)]
+  have arm {a z v e : ℝ} (he : 0 ≤ e) (h : a=z ∨ (a-v)^2 ≤ e) :
+      ∃ m, 2*(a-m)^2+(m-z)^2 ≤ 2*e+(v-z)^2 := by
+    rcases h with rfl | h
+    · exact ⟨a,by nlinarith [sq_nonneg (v-a)]⟩
+    · exact ⟨v,by linarith⟩
+  have h₁ : f i=f c ∨ (f i-l)^2 ≤ L := (le_of_not_gt hi).eq_or_lt.imp (congrArg f) (left i)
+  have h₂ : f j=f c ∨ (f j-r)^2 ≤ R := (le_of_not_gt hj).eq_or_lt.imp (fun h => congrArg f h.symm) (right j)
+  obtain ⟨u,hu⟩ := arm hL h₁
+  obtain ⟨v,hv⟩ := arm hR h₂
+  let x := f i-u
+  let y := u-f c
+  let z := f c-v
+  let w := v-f j
+  have path : (x+y+z+w)^2 ≤ 3*(2*x^2+y^2+z^2+2*w^2) := by
+    nlinarith only [sq_nonneg (x-w),sq_nonneg (y-z),sq_nonneg (2*(x+w)-(y+z))]
+  dsimp [x,y,z,w] at path
+  nlinarith only [path,hu,hv]
+
+/-- Averaging on the two halves loses at least the moment defect, even
+when all old cuts are present. The worst path resistance is 6b ≤ 42. -/
 theorem half_grid {b : ℕ} (hb : b ∈ ([3,5,7] : List ℕ))
     (f : Fin b → ℝ) (hf : ∀ i, 0 ≤ f i) :
     (∑ v : Fin 2, (gridAverage f v)^2)/2 ≤
       (momentNorm (21/11) (fun _ : Fin b => 1/(b:ℝ)) f)^2 := by
-  have hθ : 0 ≤ ((b:ℝ)-1)/b ∧ ((b:ℝ)-1)/b ≤ 6/7 := by
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
-    rcases hb with rfl | rfl | rfl <;> norm_num
-  have h := odd_grid (m := fun _ : Fin b => 1/(b:ℝ)) (f := f) (sign := halfSign)
-    (fun i => by positivity) hf half_sign_bound hθ.1 hθ.2 (half_sign_weights hb)
-  refine le_trans (le_of_eq ?_) h
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
-  rcases hb with rfl | rfl | rfl <;>
-    norm_num [Fin.sum_univ_succ,gridAverage,oldIndex,halfSign] <;> ring
-
+  have bsize : 0 < b ∧ b ≤ 7 := by
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+    rcases hb with rfl | rfl | rfl <;> decide
+  let c := middle b bsize.1
+  have hne : (univ : Finset (Fin b)).Nonempty := ⟨c,mem_univ _⟩
+  obtain ⟨lo,_,hlo⟩ := exists_min_image univ f hne
+  obtain ⟨hi,_,hhi⟩ := exists_max_image univ f hne
+  have hb' : (0:ℝ) < b := Nat.cast_pos.mpr bsize.1
+  have defect := finite_oscillation (fun _ : Fin b => 1/(b:ℝ)) f (fun _ => by positivity)
+    (by simp [hb'.ne']) (hf lo) (hlo hi (mem_univ _)) (fun i => hlo i (mem_univ _))
+    (fun i => hhi i (mem_univ _))
+  have path := half_diameter c hi lo f (gridAverage f (0 : Fin 2)) (gridAverage f (1 : Fin 2))
+  rw [← half_loss hb bsize.1 f] at path
+  let loss := (∑ i, (f i)^2)/(b:ℝ) - (∑ v : Fin 2, (gridAverage f v)^2)/2
+  change (f hi-f lo)^2 ≤ 3*(2*(b:ℝ)*loss) at path
+  have hres : (f hi-f lo)^2 ≤ (6*(b:ℝ))*loss := by linarith
+  have hpos : 0 ≤ loss := nonneg_of_mul_nonneg_right ((sq_nonneg _).trans hres) (by positivity)
+  have hcap := mul_le_mul_of_nonneg_right (show 6*(b:ℝ) ≤ 44 by
+    have : (b:ℝ) ≤ 7 := by exact_mod_cast bsize.2
+    linarith) hpos
+  unfold momentNorm
+  rw [← Real.rpow_mul_natCast (sum_nonneg fun i _ => mul_nonneg (by positivity) (Real.rpow_nonneg (hf i) _))]
+  norm_num only [show (1/(21/11 : ℝ))*(2:ℕ) = 22/21 by norm_num]
+  rw [← mul_sum,one_div_mul_eq_div] at defect
+  dsimp [loss] at hcap hres
+  linarith
 
 set_option maxHeartbeats 3500000 in
 /-- The mean of the squared outputs on a coordinate with a single cut equals

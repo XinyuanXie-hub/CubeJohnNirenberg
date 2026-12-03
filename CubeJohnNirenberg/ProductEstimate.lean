@@ -1,9 +1,8 @@
 module
 
 public import CubeJohnNirenberg.TwoPointMoment
-public import CubeJohnNirenberg.OddGridMoment
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 
 /-! Finite kernel estimates used to count pairs of points in a refinement rectangle. -/
@@ -107,79 +106,6 @@ theorem marked_coefficient {u : ℝ} (hu : 0 < u) (hu' : u ≤ 1) :
     simpa using Real.rpow_le_rpow_of_exponent_ge hu hu' (show (1 / 21 : ℝ) ≤ 1 by norm_num)
   rw [Real.mul_rpow (by norm_num : 0 ≤ (14 : ℝ)) hu.le]
   nlinarith [mul_le_mul_of_nonneg_right h14 (Real.rpow_nonneg hu.le (1 / 21 : ℝ))]
-
-
-private theorem weighted_holder {m f g : α → ℝ} (hm : ∀ a, 0 ≤ m a)
-    (hf : ∀ a, 0 ≤ f a) (hg : ∀ a, 0 ≤ g a) :
-    ∑ a, m a * f a * g a ≤ momentNorm (21/11) m f * momentNorm (21/10) m g := by
-  let F (a : α) := (m a)^(11/21:ℝ) * f a
-  let G (a : α) := (m a)^(10/21:ℝ) * g a
-  have h := Real.inner_le_Lp_mul_Lq_of_nonneg univ
-    (show Real.HolderConjugate (21/11) (21/10) from Real.holderConjugate_iff.mpr
-      ⟨by norm_num, by norm_num⟩)
-    (show ∀ a ∈ univ, 0 ≤ F a from fun a _ => mul_nonneg (Real.rpow_nonneg (hm a) _) (hf a))
-    (show ∀ a ∈ univ, 0 ≤ G a from fun a _ => mul_nonneg (Real.rpow_nonneg (hm a) _) (hg a))
-  have hfg (a : α) : F a * G a = m a * f a * g a := by
-    calc
-      _ = ((m a)^(11/21:ℝ) * (m a)^(10/21:ℝ)) * f a * g a := by dsimp [F,G]; ring
-      _ = _ := by
-        rw [← Real.rpow_add_of_nonneg (hm a) (by norm_num) (by norm_num)]
-        norm_num
-  have hF (a : α) : (F a)^(21/11:ℝ) = m a * (f a)^(21/11:ℝ) := by
-    dsimp [F]; rw [Real.mul_rpow (Real.rpow_nonneg (hm a) _) (hf a), ← Real.rpow_mul (hm a)]; norm_num
-  have hG (a : α) : (G a)^(21/10:ℝ) = m a * (g a)^(21/10:ℝ) := by
-    dsimp [G]; rw [Real.mul_rpow (Real.rpow_nonneg (hm a) _) (hg a), ← Real.rpow_mul (hm a)]; norm_num
-  simpa only [momentNorm,hfg,hF,hG] using h
-
-/-- The old grid has equal total weight on either side of the central cell.
-The sign is 1 on the left, -1 on the right, and 0 on the central cell. The
-averages over the two half-intervals are c+d and c-d. -/
-theorem odd_grid {m f sign : α → ℝ} {θ : ℝ} (hm : ∀ a, 0 ≤ m a)
-    (hf : ∀ a, 0 ≤ f a) (hsign : ∀ a, |sign a| ≤ 1) (hθ : 0 ≤ θ) (hθ' : θ ≤ 6/7)
-    (hweights : ∀ φ : ℝ → ℝ, ∑ a, m a * φ (sign a) =
-      θ/2 * (φ 1 + φ (-1)) + (1-θ)*φ 0) :
-    let c := ∑ a, m a * f a
-    let d := ∑ a, m a * f a * sign a
-    c^2+d^2 ≤ (momentNorm (21/11) m f)^2 := by
-  let c := ∑ a, m a * f a
-  let d := ∑ a, m a * f a * sign a
-  change c^2+d^2 ≤ _
-  have hf' a : 0 ≤ m a * f a := mul_nonneg (hm a) (hf a)
-  have hc : 0 ≤ c := sum_nonneg fun a _ => hf' a
-  have hd : |d| ≤ c := by
-    apply (abs_sum_le_sum_abs ..).trans
-    apply sum_le_sum
-    intro a _
-    rw [abs_mul, abs_of_nonneg (hf' a)]
-    simpa using mul_le_mul_of_nonneg_left (hsign a) (hf' a)
-  let adj (a : α) := c + d*sign a
-  have hadj a : 0 ≤ adj a := by
-    have h := (mul_le_mul_of_nonneg_left (hsign a) (abs_nonneg d)).trans (by simpa using hd)
-    rw [← abs_mul, abs_le] at h
-    dsimp [adj]; linarith [h.1]
-  have h := weighted_holder hm hf hadj
-  have hdual : ∑ a, m a * f a * adj a = c^2+d^2 := by
-    simp only [adj,mul_add,mul_assoc]
-    simp_rw [show ∀ a, m a * (f a * c) = m a * f a * c by intro a; ring,
-      show ∀ a, m a * (f a * (d * sign a)) = m a * f a * sign a * d by intro a; ring]
-    rw [sum_add_distrib, ← sum_mul, ← sum_mul]
-    change c*c+d*d = _
-    ring
-  have hdist := hweights (fun j => (c+d*j)^(21/10:ℝ))
-  simp only [mul_one, mul_neg_one, mul_zero, add_zero, ← sub_eq_add_neg] at hdist
-  have hmoment := (odd_grid_moment hc hd hθ hθ')
-  have htotal : 0 ≤ c^2+d^2 := add_nonneg (sq_nonneg _) (sq_nonneg _)
-  have hnorm : momentNorm (21/10) m adj ≤ Real.sqrt (c^2+d^2) := by
-    unfold momentNorm
-    rw [show (1 / (21/10) : ℝ) = 10/21 by norm_num]
-    calc
-      _ ≤ ((c^2+d^2)^(21/20:ℝ))^(10/21:ℝ) :=
-        Real.rpow_le_rpow (sum_nonneg fun a _ => mul_nonneg (hm a) (Real.rpow_nonneg (hadj a) _))
-          (hdist.le.trans hmoment) (by norm_num)
-      _ = _ := by rw [← Real.rpow_mul htotal, Real.sqrt_eq_rpow]; norm_num
-  have hlen := (hdual ▸ h).trans (mul_le_mul_of_nonneg_left hnorm (momentNorm_nonneg hm hf))
-  have hsqrt := Real.sq_sqrt htotal
-  nlinarith [sq_nonneg (momentNorm (21/11) m f - Real.sqrt (c^2+d^2))]
 
 
 private theorem reindex {r : ℝ} {m : α → ℝ} {k : α → α → ℝ} (h : PairBound r m k)

@@ -2,6 +2,7 @@ module
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic
 
 @[expose] public section
@@ -169,5 +170,46 @@ theorem two_point {r a c u v : ℝ} (hr : 1 < r) (hr' : r ≤ 2) (ha : 0 ≤ a)
   dsimp [m,d] at h
   rw [show v=1-u by linarith] at h ⊢
   nlinarith
+
+
+/-- The two-point deficit controls any finite distribution on the same
+interval. The endpoint distribution can be chosen to preserve the r-th moment. -/
+theorem finite_oscillation {α : Type*} [Fintype α] (m f : α → ℝ) {a b : ℝ}
+    (hm : ∀ i, 0 ≤ m i) (hm1 : ∑ i, m i = 1) (ha : 0 ≤ a) (hab : a ≤ b)
+    (hlo : ∀ i, a ≤ f i) (hhi : ∀ i, f i ≤ b) :
+    (∑ i, m i * (f i)^2) - (∑ i, m i * (f i)^(21/11:ℝ))^(22/21:ℝ) ≤ (b-a)^2/44 := by
+  let r : ℝ := 21/11
+  have hr : 0 ≤ r := by norm_num [r]
+  have mix (i : α) : ∃ u v : ℝ, 0 ≤ u ∧ 0 ≤ v ∧ u+v = 1 ∧
+      u*a^r+v*b^r = (f i)^r :=
+    Icc_subset_segment ⟨rpow_le_rpow ha (hlo i) hr, rpow_le_rpow (ha.trans (hlo i)) (hhi i) hr⟩
+  choose u v hu hv huv heq using mix
+  let U := ∑ i, m i * u i
+  let V := ∑ i, m i * v i
+  have hU : 0 ≤ U := Finset.sum_nonneg fun i _ => mul_nonneg (hm i) (hu i)
+  have hV : 0 ≤ V := Finset.sum_nonneg fun i _ => mul_nonneg (hm i) (hv i)
+  have hUV : U+V = 1 := by
+    dsimp [U,V]; simp only [← Finset.sum_add_distrib, ← mul_add, huv, mul_one, hm1]
+  have avg (x y : ℝ) : ∑ i, m i * (u i * x + v i * y) = U*x + V*y := by
+    dsimp [U,V]; simp only [mul_add, ← mul_assoc, Finset.sum_add_distrib, Finset.sum_mul]
+  have moment : ∑ i, m i * (f i)^r = U*a^r + V*b^r := by
+    simp_rw [← heq]; exact avg _ _
+  have power (x : ℝ) (hx : 0 ≤ x) : (x^r)^(22/21:ℝ) = x^2 := by
+    rw [← rpow_mul hx]; norm_num [r]
+  have chord (i : α) : (f i)^2 ≤ u i*a^2 + v i*b^2 := by
+    have h := (convexOn_rpow (by norm_num : 1 ≤ (22/21:ℝ))).2
+      (show a^r ∈ Ici 0 from rpow_nonneg ha _) (show b^r ∈ Ici 0 from rpow_nonneg (ha.trans hab) _)
+      (hu i) (hv i) (huv i)
+    simpa only [smul_eq_mul, heq, power _ ha, power _ (ha.trans hab),
+      power _ (ha.trans (hlo i))] using h
+  have second : ∑ i, m i*(f i)^2 ≤ U*a^2+V*b^2 := by
+    rw [← avg]; exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (chord i) (hm i)
+  have deficit := two_point (r := r) (by norm_num [r]) (by norm_num [r])
+    ha (ha.trans hab) hU hV hUV
+  change (∑ i, m i * (f i)^2) - (∑ i, m i * (f i)^r)^(22/21:ℝ) ≤ _
+  rw [moment]
+  rw [show 2 / r = (22/21:ℝ) by norm_num [r]] at deficit
+  norm_num [r] at deficit
+  linarith [show (b-a)^2 = (a-b)^2 by ring]
 
 end CubeJohnNirenberg.ProductEstimate
