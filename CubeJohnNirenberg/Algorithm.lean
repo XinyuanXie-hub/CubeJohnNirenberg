@@ -53,8 +53,8 @@ def refinementSequences (b : ℕ+) (k : ℕ) : List (List ℕ+) :=
         let block := if r < left then 0 else if r < right then 1 else 2
         allowed[block]!
 
-/-- Search the root, then try stages 1 through K. At each stage search the
-cyclic grid first, then the refinements of its parents. Return the first hit. -/
+/-- Given a cube Q, a partition E, F, G, a parameter M, and a stage budget K,
+return a balanced subcube or none. See §2.1 of the research draft (pp. 2–3). -/
 noncomputable def run (M : ℝ) (Q : Cube n) (E F G : Set (Fin n → ℝ))
     (K : ℕ) : Option (Cube n) := Id.run do
   if K = 0 then return none

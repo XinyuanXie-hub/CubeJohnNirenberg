@@ -10,17 +10,9 @@ classification:
   arxiv: ["math.CA"]
 
 sources:
-  - title: "The John–Nirenberg inequality on cubes and balls"
-    authors: []
-    id: "john_nirenberg_dimension_independent.tex"
-    relationship: "formalizes"
-  - title: "Cube selection on a 2,3,5,7 grid"
-    authors: []
-    id: "cube_selection_2357.tex"
-    relationship: "formalizes"
-  - title: "Algorithm C. Selection of a subcube"
-    authors: []
-    id: "cube_selection_algorithm.tex"
+  - title: "The John–Nirenberg inequality is dimension-free"
+    authors: ["Xinyuan Xie"]
+    id: "https://github.com/XinyuanXie-hub/CubeJohnNirenberg/blob/main/docs/john_nirenberg_dimension_independent.pdf"
     relationship: "formalizes"
 
 automation:

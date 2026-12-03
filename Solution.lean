@@ -12,9 +12,9 @@ namespace CubeJohnNirenberg
 open MeasureTheory
 variable {n : ℕ} {M : ℝ} {Q : Cube n} {E F G : Set (Fin n → ℝ)}
 
-/-- Algorithm C terminates with a valid answer. At some finite budget K
+/-- Finite termination in the draft's Theorem 5. At some finite budget K
 its first return is a subcube W satisfying the required density tests.
-Projecting this certificate onto W proves Theorem 4. -/
+Projecting this certificate onto W proves the draft's Theorem 2. -/
 theorem algorithmC_terminates (hn : 0 < n) (hM : 0 < M)
     (parts : MeasurablePartition Q E F G)
     (hEF : 0 < min (volume.real E) (volume.real F))
@@ -26,7 +26,7 @@ theorem algorithmC_terminates (hn : 0 < n) (hM : 0 < M)
     (fun _ hk hroot ↦ AlgorithmC.cut_second_moment hM parts hk hroot)
     (fun k _ _ ↦ AlgorithmC.stage_grouped_energy hn parts k)
 
-/-- Theorem 4. Three-set inequality for cubes with an explicit density bound. -/
+/-- Theorem 2 of the research draft. Three-set inequality for cubes. -/
 theorem theorem4 (hn : 0 < n) (hM : 0 < M) (parts : MeasurablePartition Q E F G)
     (hEF : 0 < min (volume.real E) (volume.real F))
     (hG : volume.real G ≤ M * min (volume.real E) (volume.real F)) :

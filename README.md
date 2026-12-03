@@ -1,12 +1,6 @@
 # The dimension-free John–Nirenberg inequality on cubes
 
-This project formalizes **Theorem 1** (Dimension-free John–Nirenberg inequality on cubes), **Theorem 4** (Three-set inequality for cubes), and **finite termination of Algorithm C**. The statements and proofs come from three manuscripts.
-
-> *The John–Nirenberg inequality on cubes and balls*, research draft, November 29, 2026. Theorems 1 and 4.
->
-> *Cube selection on a 2,3,5,7 grid*. The three-set inequality and its proof.
->
-> *Algorithm C. Selection of a subcube*. The subdivision rules, density tests, and search for the subcube.
+This project formalizes the cube inequalities in Theorems 1 and 2 and the finite-termination conclusion of Theorem 5 in Xinyuan Xie’s research draft *The John–Nirenberg inequality is dimension-free*, November 29, 2026. [Research draft (PDF)](docs/john_nirenberg_dimension_independent.pdf)
 
 ## Mathematical statements
 
@@ -31,9 +25,9 @@ The supremum ranges over all axis-parallel subcubes of positive side length, inc
 \qquad c_{\mathrm{JN}}=\frac{2^{-759}}{43e}.
 ```
 
-<a name="theorem-4"></a>
+<a name="theorem-2"></a>
 
-**Theorem 4 (Three-set inequality for cubes).** Fix $0<M<\infty$. Suppose that $E,F,G$ are Lebesgue-measurable, $Q=E\sqcup F\sqcup G$, $|E|,|F|>0$, and $|G|\le M\min\{|E|,|F|\}$. Then some subcube $W\subseteq Q$ of positive volume, with sides parallel to those of $Q$, satisfies
+**Theorem 2 (Three-set inequality for cubes).** Fix $0<M<\infty$. Suppose that $E,F,G$ are Lebesgue-measurable, $Q=E\sqcup F\sqcup G$, $|E|,|F|>0$, and $|G|\le M\min\{|E|,|F|\}$. Then some subcube $W\subseteq Q$ of positive volume, with sides parallel to those of $Q$, satisfies
 
 ```math
 \min\{|E\cap W|,|F\cap W|\}\ge\sigma(M)|W|,
@@ -42,21 +36,29 @@ The supremum ranges over all axis-parallel subcubes of positive side length, inc
 
 <a name="finite-termination"></a>
 
-**Finite termination of Algorithm C.** Under the hypotheses of Theorem 4, there exist a finite stage budget $K$ and a cube $W$ for which `AlgorithmC.run M Q E F G K = some W`, $W\subseteq Q$, and $\min\{d_E(W),d_F(W)\}\ge\sigma(M)$.
+**Finite termination of Algorithm C (Theorem 5).** Under the hypotheses of Theorem 2, the Lean statement gives a finite stage budget $K$ and a cube $W$ for which `AlgorithmC.run M Q E F G K = some W`, $W\subseteq Q$, and $\min\{d_E(W),d_F(W)\}\ge\sigma(M)$.
 
-Algorithm C uses exact volume comparisons. It tests $Q$, then tries stages $k=1,\ldots,K$. At each stage it first subdivides along all coordinates using the cycle $2,3,5,7$. For each eligible parent, it then tries every refinement obtained by dividing the first $k$ dyadic labels into three consecutive blocks in sorted order. The blocks receive the other three primes in increasing order, and the refinements use those primes in the original label order. The search returns the first cube meeting the two density bounds. [Algorithm C in Lean](CubeJohnNirenberg/Algorithm.lean) · [Algorithm C flowcharts (PDF)](docs/algorithm-c-flowchart.pdf)
+## Algorithm C
 
-The independent termination proof combines a second-moment estimate for the retained cubes with an energy estimate for the grouped rectangles. Theorem 4 extracts the returned cube and its certificate. Theorem 1 applies Theorem 4 to separated level sets and iterates the resulting tail inequality with $1+M=e^{1/43}$. [Second moment](CubeJohnNirenberg/SecondMoment.lean) · [Grouped energy](CubeJohnNirenberg/UpperEnergy.lean) · [Level-set argument](CubeJohnNirenberg/JohnNirenberg.lean) · [Public proofs](Solution.lean)
-
-The project pins Lean and Mathlib to version 4.35.0. To build the statements and proofs locally, run `lake build Challenge Solution`. [Lean toolchain](lean-toolchain) · [Package configuration](lakefile.toml)
+- **Input.** A cube $Q$, a measurable partition $Q=E\sqcup F\sqcup G$, and $M>0$ satisfying the hypotheses of Theorem 2. The Lean entry point also takes a stage budget $K\in\mathbb{N}$.
+- **Output.** A subcube $W\subseteq Q$ with $\min\{d_E(W),d_F(W)\}\ge\sigma(M)$. The Lean entry point returns `some W` on success or `none` if no such cube is found within the budget.
+- **Description.** [Research draft, §2.1 (pp. 2–3)](docs/john_nirenberg_dimension_independent.pdf#page=2) and [Figure 1 (p. 4)](docs/john_nirenberg_dimension_independent.pdf#page=4). [Lean entry point](CubeJohnNirenberg/Algorithm.lean)
 
 ## Verification
 
-To verify the correctness of the theorems in Lean, one only needs to check that the statements and definitions in [Challenge.lean](Challenge.lean) match [Theorem 1](#theorem-1), [Theorem 4](#theorem-4), and [finite termination of Algorithm C](#finite-termination) stated above, and confirm that `lake comparator` succeeds.
+The project pins Lean and Mathlib to version 4.35.0. Run `lake build Challenge Solution` to build the statements and proofs. [Lean toolchain](lean-toolchain) · [Package configuration](lakefile.toml)
+
+Compare the declarations in [Challenge.lean](Challenge.lean) with the draft statements below, then check that `lake comparator` accepts the proofs in [Solution.lean](Solution.lean).
+
+| Draft result | Lean declaration |
+| --- | --- |
+| [Theorem 1, p. 1](docs/john_nirenberg_dimension_independent.pdf#page=1) | `CubeJohnNirenberg.theorem1` |
+| [Theorem 2, p. 1](docs/john_nirenberg_dimension_independent.pdf#page=1) | `CubeJohnNirenberg.theorem4` |
+| [Finite termination in Theorem 5, p. 3](docs/john_nirenberg_dimension_independent.pdf#page=3) | `CubeJohnNirenberg.algorithmC_terminates` |
 
 The results of `lake comparator` can be checked through the GitHub workflow provided by this project as follows:
 
-1. Sign in to GitHub, open the “Actions” tab, then open the first workflow run listed there.
+1. Open the “Actions” tab on GitHub and select the latest Lean CI run on `main`.
 2. Click “Verify the Challenge against Solution”, then expand “Run Comparator with Lean, NanoDa, and con-ron”.
 3. Check that the log reports acceptance by con-ron, NanoDa, and Lean, followed by `Your solution is okay!`.
 
