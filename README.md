@@ -36,7 +36,9 @@ The supremum ranges over all axis-parallel subcubes of positive side length, inc
 
 <a name="finite-termination"></a>
 
-**Finite termination of Algorithm C (Theorem 5).** Under the hypotheses of Theorem 2, the Lean statement gives a finite stage budget $K$ and a cube $W$ for which `AlgorithmC.run M Q E F G K = some W`, $W\subseteq Q$, and $\min\{d_E(W),d_F(W)\}\ge\sigma(M)$.
+**Finite termination of Algorithm C (Theorem 5).** Under the hypotheses of Theorem 2, Algorithm C terminates after finitely many stages and returns a subcube $W\subseteq Q$ with $\min\{d_E(W),d_F(W)\}\ge\sigma(M)$.
+
+In Lean, this means there is a stage budget $K$ for which `AlgorithmC.run M Q E F G K = some W`.
 
 ## Algorithm C
 
