@@ -201,7 +201,7 @@ theorem algorithmC_terminates_bounded_dimension (hn : n ≤ 269) {M : ℝ} {Q : 
   algorithmC_terminates_of_bounded_jump hM parts hEF hG (bounded_jump_of_dimension_le hM hn)
 
 /-- The geometric conclusion in dimensions covered by the primary search. -/
-theorem theorem4_bounded_dimension (hn : n ≤ 269) {M : ℝ} {Q : Cube n}
+theorem cube_selection_bounded_dimension (hn : n ≤ 269) {M : ℝ} {Q : Cube n}
     {E F G : Set (Fin n → ℝ)} (hM : 0 < M) (parts : MeasurablePartition Q E F G)
     (hEF : 0 < min (volume.real E) (volume.real F))
     (hG : volume.real G ≤ M * min (volume.real E) (volume.real F)) :
@@ -211,11 +211,11 @@ theorem theorem4_bounded_dimension (hn : n ≤ 269) {M : ℝ} {Q : Cube n}
   exact ⟨W, hW, hb⟩
 
 /-- The stated numerical John–Nirenberg inequality in the bounded-jump range. -/
-theorem theorem1_bounded_dimension (hn : n ≤ 269) (Q : Cube n)
+theorem john_nirenberg_bounded_dimension (hn : n ≤ 269) (Q : Cube n)
     (f : (Fin n → ℝ) → ℝ) {N t : ℝ} (hf : HasBMOSeminorm f Q N) (hN : 0 < N) (ht : 0 < t) :
     density {x | t < |f x - (⨍ y in Q.carrier, f y)|} Q ≤
       2 * Real.exp (-t / (2 ^ 759 * 43 * Real.exp 1 * N)) :=
-  theorem1_of_selection Q (fun _ hm _ _ _ hp hef hg =>
-    theorem4_bounded_dimension hn hm hp hef hg) f hf hN ht
+  john_nirenberg_of_selection Q (fun _ hm _ _ _ hp hef hg =>
+    cube_selection_bounded_dimension hn hm hp hef hg) f hf hN ht
 
 end CubeJohnNirenberg

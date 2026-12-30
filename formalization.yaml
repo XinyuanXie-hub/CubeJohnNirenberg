@@ -1,7 +1,9 @@
 # Fill in the placeholders after Comparator passes.
 project:
   name: "CubeJohnNirenberg"
-  description: "Verification that Algorithm C finds a balanced subcube for every admissible measurable three-set partition in positive dimension and the cube John–Nirenberg inequality holds with prefactor 2 and rate 2⁻⁷⁵⁹/(43e), as shown in the source."
+  description: >-
+    Formalization of Theorems 1 and 2 and the finite-termination
+    conclusion of Theorem 8 in the revised manuscript.
   authors: []
   license: "Apache-2.0"
   responsible_maintainers: []
@@ -12,7 +14,7 @@ classification:
 sources:
   - title: "The John–Nirenberg inequality is dimension-free"
     authors: ["Xinyuan Xie"]
-    id: "https://github.com/XinyuanXie-hub/CubeJohnNirenberg/blob/main/docs/john_nirenberg_dimension_independent.pdf"
+    id: "https://xinyuanxie-hub.github.io/papers/john_nirenberg_dimension_independent_revised.pdf"
     relationship: "formalizes"
 
 automation:

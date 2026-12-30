@@ -2,8 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "CubeJohnNirenberg.theorem1",
-    "CubeJohnNirenberg.theorem4",
+    "CubeJohnNirenberg.cube_selection",
+    "CubeJohnNirenberg.john_nirenberg",
     "CubeJohnNirenberg.algorithmC_terminates"
   ],
   "permitted_axioms": [

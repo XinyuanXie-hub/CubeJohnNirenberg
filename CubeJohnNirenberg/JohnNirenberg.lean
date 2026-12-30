@@ -89,7 +89,7 @@ private theorem gap_lt_bmo_of_balanced {n : ℕ} {Q W : Cube n}
 
 /-- Apply cube selection at the optimal gap ratio and iterate the resulting
 level-set decay. Integrability is needed only on the original cube. -/
-theorem theorem1_of_selection {n : ℕ} (Q : Cube n)
+theorem john_nirenberg_of_selection {n : ℕ} (Q : Cube n)
     (hsel : ∀ M : ℝ, 0 < M → SelectionOnCube Q M) (f : (Fin n → ℝ) → ℝ)
     {N t : ℝ} (hf : HasBMOSeminorm f Q N) (hN : 0 < N) (ht : 0 < t) :
     density {x | t < |f x - (⨍ y in Q.carrier, f y)|} Q ≤

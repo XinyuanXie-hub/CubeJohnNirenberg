@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalAverage
 /-!
 # The John–Nirenberg inequality on cubes
 
-The draft's Theorem 2 follows from finite termination of Algorithm C. The termination
+Theorem 1 follows from finite termination of Algorithm C. The termination
 theorem records the cube returned and its two density bounds. Volume is
 Lebesgue measure.
 -/
@@ -38,8 +38,8 @@ def HasBMOSeminorm (f : (Fin n → ℝ) → ℝ) (Q : Cube n) (N : ℝ) : Prop :
     IsLUB {a : ℝ | ∃ W : Cube n, W.carrier ⊆ Q.carrier ∧
       a = ⨍ x in W.carrier, |f x - (⨍ y in W.carrier, f y)|} N
 
-/-- Theorem 1. John–Nirenberg on a cube, with prefactor 2. -/
-theorem theorem1 (hn : 0 < n) (Q : Cube n) (f : (Fin n → ℝ) → ℝ) {N t : ℝ}
+/-- Theorem 2. John–Nirenberg inequality on a cube, with prefactor 2. -/
+theorem john_nirenberg (hn : 0 < n) (Q : Cube n) (f : (Fin n → ℝ) → ℝ) {N t : ℝ}
     (hf : HasBMOSeminorm f Q N) (hN : 0 < N) (ht : 0 < t) :
     density {x | t < |f x - (⨍ y in Q.carrier, f y)|} Q ≤
       2 * Real.exp (-t / (2 ^ 759 * 43 * Real.exp 1 * N)) := by
@@ -106,7 +106,7 @@ def refinementSequences (b : ℕ+) (k : ℕ) : List (List ℕ+) :=
         allowed[block]!
 
 /-- Given a cube Q, a partition E, F, G, a parameter M, and a stage budget K,
-return a balanced subcube or none. See §2.1 of the research draft (pp. 2–3). -/
+return a balanced subcube or none. See §2.1 of the revised manuscript (p. 4). -/
 noncomputable def run (M : ℝ) (Q : Cube n) (E F G : Set (Fin n → ℝ))
     (K : ℕ) : Option (Cube n) := Id.run do
   if K = 0 then return none
@@ -137,9 +137,8 @@ noncomputable def run (M : ℝ) (Q : Cube n) (E F G : Set (Fin n → ℝ))
 
 end AlgorithmC
 
-/-- Finite termination in the draft's Theorem 5. At some finite budget K
-its first return is a subcube W satisfying the required density tests.
-Projecting this certificate onto W proves the draft's Theorem 2. -/
+/-- Finite termination of Algorithm C in Theorem 8.
+Projecting the resulting certificate onto W proves Theorem 1. -/
 theorem algorithmC_terminates (hn : 0 < n) (hM : 0 < M)
     (parts : MeasurablePartition Q E F G)
     (hEF : 0 < min (volume.real E) (volume.real F))
@@ -149,8 +148,8 @@ theorem algorithmC_terminates (hn : 0 < n) (hM : 0 < M)
       1 / (2 ^ 759 * (1 + M) ^ 43) ≤ min (density E W) (density F W) := by
   sorry
 
-/-- Theorem 2 of the research draft. Three-set inequality for cubes. -/
-theorem theorem4 (hn : 0 < n) (hM : 0 < M) (parts : MeasurablePartition Q E F G)
+/-- Theorem 1. Selection of a subcube. -/
+theorem cube_selection (hn : 0 < n) (hM : 0 < M) (parts : MeasurablePartition Q E F G)
     (hEF : 0 < min (volume.real E) (volume.real F))
     (hG : volume.real G ≤ M * min (volume.real E) (volume.real F)) :
     ∃ W : Cube n, W.carrier ⊆ Q.carrier ∧

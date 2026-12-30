@@ -54,7 +54,7 @@ def refinementSequences (b : ℕ+) (k : ℕ) : List (List ℕ+) :=
         allowed[block]!
 
 /-- Given a cube Q, a partition E, F, G, a parameter M, and a stage budget K,
-return a balanced subcube or none. See §2.1 of the research draft (pp. 2–3). -/
+return a balanced subcube or none. See §2.1 of the revised manuscript (p. 4). -/
 noncomputable def run (M : ℝ) (Q : Cube n) (E F G : Set (Fin n → ℝ))
     (K : ℕ) : Option (Cube n) := Id.run do
   if K = 0 then return none
