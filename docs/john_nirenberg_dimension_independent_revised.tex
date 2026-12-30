@@ -1,0 +1,826 @@
+%\documentclass[12pt]{article}
+%\usepackage{a4,verbatim,amsmath,amssymb}
+\documentclass[a4paper,twoside,11pt,reqno]{amsart}
+\usepackage{fullpage}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage{hyperref}
+\usepackage[slantedGreeks, partialup, noDcommand]{kpfonts}
+\usepackage{graphicx}
+\usepackage[mathscr]{euscript}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{appendix}
+
+
+\usetikzlibrary{trees}
+
+\hypersetup{ocgcolorlinks=true,allcolors=testc}
+\hypersetup{
+	colorlinks   = true,
+	citecolor    = black
+}
+\hypersetup{linkcolor=black}
+\hypersetup{urlcolor=black}
+
+\newcommand{\eqdef}{\stackrel{\mathrm{def}}{=}}
+
+%\usepackage{showkeys}
+
+%\usepackage{color}
+%\usepackage[color]{pstricks}
+%\usepackage{pst-plot}
+%\usepackage{multido}
+
+%\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{classicalJN}{Theorem}
+\newtheorem*{questionA}{Question A}
+
+
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{definition}
+
+
+\newtheorem{example}[theorem]{Example}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+
+
+\newtheorem{remarks}[theorem]{Remarks}
+
+
+%--- Settings ---
+
+%\numberwithin{equation}{section}
+
+%--- Commands and math operators ---
+
+\newcommand{\1}{\mathbbm{1}}
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\B}{\mathfrak{B}}
+\newcommand{\ball}{B}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\const}{\mathrm{const}\ }
+\newcommand{\D}{\mathcal{D}}
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\loc}{{\rm loc}}
+\newcommand{\mg}{\mathrm{mag}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ope}{\mathrm{op}}
+\renewcommand{\phi}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rp}{\text{Re\,}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\w}{\mathrm{weak}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{Tr}
+
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Comb}{Comb}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\sign}{sign}
+
+\renewcommand{\Pr}[2][]{\mathbb{P}_{#1} \left\{ #2 \rule{0mm}{3mm}\right\}}
+\newcommand{\BigPr}[2][]{\mathbb{P}_{#1} \Big\{ #2 \rule{0mm}{3mm}\Big\}}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Bigip}[2]{\Big\langle#1,#2\Big\rangle}
+
+
+\def \C {\mathbb{C}}
+\def \N {\mathbb{N}}
+\def \P {\mathbb{P}}
+\def \R {\mathbb{R}}
+\def \Q {\mathbb{Q}}
+\def \Z {\mathbb{Z}}
+
+\def \AA {\mathcal{A}}
+\def \CC {\mathcal{C}}
+\def \DD {\mathcal{D}}
+\def \EE {\mathcal{E}}
+\def \GG {\mathcal{G}}
+\def \FF {\mathcal{F}}
+\def \KK {\mathcal{K}}
+\def \LL {\mathcal{L}}
+\def \MM {\mathcal{M}}
+\def \NN {\mathcal{N}}
+\def \PP {\mathcal{P}}
+\def \RR {\mathcal{R}}
+\def \BB {\mathcal{B}}
+\def \XX {\mathcal{X}}
+\def \YY {\mathcal{Y}}
+
+
+\def \a {\alpha}
+\def \b {\beta}
+\def \g {\gamma}
+\def \e {\varepsilon}
+\def \d {\delta}
+\def \l {\lambda}
+\def \s {\sigma}
+\let\texto\o
+\def \o {\omega}
+
+\def \tran {\mathsf{T}}
+\def \HS {\mathrm{HS}}
+\def \one {{\textbf 1}}
+\def \ind {{\mathds 1}}
+\def \psione {{\psi_1}}
+\def \psitwo {{\psi_2}}
+\def \Unif {\mathrm{Unif}}
+\def \Id {\mathrm{Id}}
+
+\def \H {\mathcal{H}}
+
+
+\renewcommand{\P}{\bold{P}}
+\newcommand{\Inf}{\textnormal{Inf}}
+\newcommand{\mea}{\mu}
+\newcommand{\spa}{E}
+\newcommand{\real}{\mathbf{R}}
+
+
+\newcommand{\CD}{\textnormal{CD}}
+\newcommand{\Ric}{\textnormal{Ric}}
+
+\newcommand{\id}{\textnormal{id}}
+
+\def\bal{\begin{align*}}
+\def\eal{\end{align*}}
+
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\newcommand{\BMO}{\mathrm{BMO}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\author{Xinyuan Xie}
+\address{(X.~X.) Department of Mathematics, University of California, Irvine, CA 92697, USA}
+\email{xinyuax7@uci.edu}
+
+
+\title{The John--Nirenberg inequality is dimension-free}
+
+
+\thanks{}
+
+%\keywords{}
+%\subjclass[2010]{68R05; 47D07}
+%{Primary 68R05; 47D07}; Secondary}
+
+\begin{document}
+
+    \maketitle
+
+    \begin{abstract}
+In 1961, John and Nirenberg proved a remarkable fact about functions of bounded mean oscillation: deviations from the mean on any hypercube have exponentially decaying tails, with a constant depending only on the dimension. This celebrated inequality has since become a basic tool in harmonic analysis, with applications in partial differential equations, signal recovery, image processing, and machine learning. In this note, we show that the constant in the John--Nirenberg inequality can be taken as an absolute constant, independent of the dimension. Our proof is based on answering a geometric question on the hypercube posed by Cwikel, Sagher and Shvartsman in the affirmative.
+    \end{abstract}
+
+    \bigskip
+
+    {\footnotesize
+        \noindent {\em 2020 Mathematics Subject Classification.} 42B35; 26D15.
+
+        \noindent {\em Key words.} John--Nirenberg inequality, bounded mean oscillation, dimension-free estimates}
+
+\section{Introduction}
+
+In 1961, motivated by problems in the theory of elasticity~\cite{John61}, John and Nirenberg \cite{JN61} proved the following remarkable fact: for a function of bounded mean oscillation on a cube, deviations from its mean have exponentially decaying tails. This result, now known as the John--Nirenberg inequality, is usually stated in standard texts~\cite{MS13,Grafakos14,HL11} as follows:
+
+\begin{classicalJN}[John--Nirenberg]
+For any positive integer $n$, there exists a constant $c>0$, depending only on $n$, such that for any cube $Q\subset\R^n$, any $f\in\BMO(Q)$ with $\|f\|_{\BMO(Q)}>0$, and any $t>0$, we have
+\begin{align}\label{eq:JN}
+\frac{\bigl|\{x\in Q:|f(x)-f_Q|>t\}\bigr|}{|Q|}
+\leq 2\exp\left(-\frac{ct}{\|f\|_{\BMO(Q)}}\right),
+\end{align}
+where $\BMO(Q)$ consists of all real-valued $f\in L^1(Q)$ for which
+\begin{align*}
+    \|f\|_{\BMO(Q)}
+:=\sup_{R\subseteq Q}\frac{1}{|R|}\int_R|f-f_R|<\infty,
+\end{align*}
+with $f_R=|R|^{-1}\int_R f$ and $R$ any subcube of $Q$ with sides parallel to those of $Q$.
+\end{classicalJN}
+\noindent Since it was first established, the inequality has played a fundamental role in harmonic analysis~\cite{Stein93} and elliptic partial differential equations~\cite{GT01,HL11}, with applications in areas such as signal recovery~\cite{OS02}, image processing~\cite{JL09}, and machine learning~\cite{WR20}.
+
+It has been a long-standing curious question whether the constant $c$ can be taken independent of the dimension. The answer is known for several variants of the original inequality, whereas the question has remained wide open in general. The dimension-free inequality was proved for rectangular $\BMO_1$ by Korenovskii~\cite{K05}, for false cubes by Wik~\cite{W90} and for semigroup $\BMO$ by Slavin--Zatitskii~\cite{SZ21}, and shown to fail for dyadic $\BMO_2$ by Slavin--Vasyunin~\cite{SV16}.
+For the original question, John and Nirenberg~\cite[p.~420]{JN61} obtained a decay rate of order $2^{-n}$ and announced an improvement to order $(\log n)/n$, and Wik's comparison~\cite{W90} improved the rate to order $1/\sqrt n$, with an alternative proof by Burchard, Dafni and Gibara~\cite{BDG22}.
+In a remarkable survey, Cwikel, Sagher and Shvartsman~\cite[p.~46]{CSS11} reduced the dimension-free John--Nirenberg problem to the following beautiful question, which is purely geometric and combinatorial, requiring no prior knowledge of the $\BMO$ spaces:
+
+% In the notation of CSS11, tau = 1/M and s = sigma.
+\begin{questionA}[Cwikel, Sagher and Shvartsman]
+For every positive integer $n$, do there exist absolute constants $M>2$ and $\sigma>0$ such that the following property holds:
+If a cube $Q\subset\R^n$ is partitioned into measurable sets $E,F,G$ with \mbox{$|G|<M\min\{|E|,|F|\}$}, then $Q$ has a subcube $W$ of positive volume, with sides parallel to those of $Q$, such that
+\begin{align*}
+ \min\{|E\cap W|,|F\cap W|\}\ge \sigma |W|.
+\end{align*}
+\end{questionA}
+
+They showed that an affirmative answer would indeed allow $c$ in~\eqref{eq:JN} to be taken independent of the dimension~\cite[Theorem~2]{CSS11}. Cwikel, Sagher and Shvartsman~\cite[Corollary~7.8]{CSS12} obtained $\sigma=2^{-n}(3-2\sqrt{2})$ for $M=1+\sqrt{2}$. For $M=2$, Holzman~\cite[\S2]{C20} obtained $\sigma=1/4$ in dimension one and in arbitrary dimensions when $E$ and $F$ are unions of dyadic children of $Q$. Cwikel~\cite{C20} further showed that it suffices to take $M=2$ with $E$ and $F$ finite unions of dyadic subcubes. In this note, we resolve Question~A positively and, in fact, show that its conclusion holds for every $M>0$, with $\sigma$ depending only on $M$.
+
+\begin{theorem}\label{thm:three}
+Let $Q\subset\R^n$ be a cube and let $Q=E\sqcup F\sqcup G$ be a measurable partition with $|E|,|F|>0$. For every $M>0$, there exists a constant $\sigma=\sigma(M)>0$, depending only on $M$, such that if
+\begin{align*}
+ |G|\le M\min\{|E|,|F|\},
+\end{align*}
+then there exists a subcube $W\subseteq Q$ with $|W|>0$ and sides parallel to those of $Q$, for which
+\begin{align*}
+ \min\{|E\cap W|,|F\cap W|\}\ge \sigma|W|.
+\end{align*}
+Indeed, we can take $\sigma(M)=2^{-759}(1+M)^{-43}$.
+\end{theorem}
+
+This also answers Cwikel's Question~$A(1/2)$~\cite[Section~1]{C20}. Our proof of Theorem~\ref{thm:three} is algorithmic. We construct the desired subcube $W$ by successive subdivisions using the primes $2,3,5,7$, as described in Section~\ref{sec:algorithm}. The proof of termination (Theorem~\ref{thm:termination} in Section~\ref{sec:termination}) relies on two estimates for a weighted sum $L_K$ over the selected subcubes. Assume without loss of generality that $|E|\leq |F|$. If the algorithm does not terminate, then for all sufficiently large $K$ we have
+\begin{align*}
+    L_K\geq\tfrac58|E|\quad\text{(Section~\ref{sec:lower})},\qquad
+    L_K\leq\tfrac12|E|\quad\text{(Section~\ref{sec:upper})}.
+\end{align*}
+Since $|E|>0$, these two estimates are incompatible, and hence the algorithm must terminate. As a consequence, we show that the constant $c$ in the John--Nirenberg inequality~\eqref{eq:JN} can be taken independent of the dimension:
+
+\begin{theorem}\label{thm:jn}
+There exists an absolute constant $c>0$ such that for any positive integer $n$, any cube $Q\subset\R^n$, any $f\in\BMO(Q)$ with $\|f\|_{\BMO(Q)}>0$, and any $t>0$, we have
+\begin{align*}
+ \frac{|\{x\in Q:|f(x)-f_Q|>t\}|}{|Q|}
+ \le 2\exp\left(-\frac{ct}{\|f\|_{\BMO(Q)}}\right),
+\end{align*}
+where we can take $c=2^{-759}/(43e)$.
+\end{theorem}
+
+As noted before, Cwikel, Sagher and Shvartsman~\cite[Theorem~9.1]{CSS12} established that Theorem~\ref{thm:three} implies Theorem~\ref{thm:jn} with some absolute constant $c>0$. Our proof of this implication in Section~\ref{sec:proof-jn} is to obtain the explicit constant above and the refined estimate~\eqref{eq:stronger}.
+
+\begin{remark}
+In this note we do not try to optimize the dimension-free constant $c$ in Theorem~\ref{thm:jn}. The optimal constants in John--Nirenberg type inequalities are of great interest in harmonic analysis: in one dimension, due to a long line of research, the sharp constants for the classical inequality and many of its variants are relatively well understood (see the references in~\cite[\S1]{D24}), whereas the problem remains wide open in higher dimensions~\cite[\S1.1.3]{ISVZ26}. Since Theorem~\ref{thm:jn} now shows that the constant $c$ can be taken independent of the dimension, it is of interest to seek the optimal dimension-independent constant. For a discussion of why people are interested in computing optimal constants, see~\cite[pp.~7--8]{S15}.
+\end{remark}
+
+An equivalent formulation of Theorem~\ref{thm:jn} is the following moment comparison for the $\BMO_p$ seminorms.
+
+\begin{corollary}\label{cor:moments}
+There exists an absolute constant $C>0$ such that for any positive integer $n$, any $p\in[1,\infty)$, any cube $Q\subset\R^n$, and any $f\in\BMO(Q)$, we have
+\begin{align*}
+ \|f\|_{\BMO(Q)}\le \|f\|_{\BMO_p(Q)}
+ \le Cp\,\|f\|_{\BMO(Q)},
+\end{align*}
+where
+\begin{align*}
+ \|f\|_{\BMO_p(Q)}
+ :=\sup_{R\subseteq Q}\left(\frac{1}{|R|}\int_R |f-f_R|^p\right)^{1/p}.
+\end{align*}
+\end{corollary}
+
+\begin{remark}
+The linear dependence on $p$ in Corollary~\ref{cor:moments} is optimal even in dimension one. Indeed, let $f(x)=-\log x$ on $Q=(0,1)$. For any subinterval $I=(a,b)$ of $Q$, we have
+\begin{align*}
+ \frac{1}{|I|}\int_I |f-f_I|\le \frac{2}{|I|}\int_a^b \log\frac{b}{x}\,dx\le 2.
+\end{align*}
+Since $f_Q=1$, we have $f(x)-f_Q\ge p$ on $(0,e^{-2p})$ for every $p\ge 1$. Hence $\|f\|_{\BMO_p(Q)}\ge e^{-2}p$.
+\end{remark}
+
+\begin{remark}
+The estimates in Theorem~\ref{thm:jn} and Corollary~\ref{cor:moments} carry over to $\BMO_p(\R^n)$ with the same constants.
+\end{remark}
+
+\begin{remark}
+Since our solution was first made publicly available on GitHub~\cite{X26}, several simplifications of our proof and improvements in our estimates have appeared. To the best of our knowledge, the first simplification was due to S\texto vik~\cite{Sov26}, who proved Theorem~\ref{thm:three} for $M=3$ using only the primes $2$ and $3$. Subsequently, using the same bisections and trisections, Wu and Wang~\cite{WW26a} proved the case $M=3$ of Question~A and, almost simultaneously, Peng, Tang and Zheng~\cite{PTZ26} proved Theorem~\ref{thm:jn} directly, with both groups improving the bound for $c$~\cite{WW26b,PTZ26}. Very recently, Nie~\cite{N26} proved Theorem~\ref{thm:three} for every $M>0$, also using only bisections and trisections, and improved the exponent in our bound for $\sigma(M)$ from $43$ to $6+2\sqrt{6}$ up to logarithmic factors, showing that this exponent is optimal for dyadic cubes and their ternary descendants. Our original plan was to simplify the proof in~\cite{X26} further. But given the many developments since then, we decided to present the original proof as it is, with more extensive historical notes. We also note that, in the previous version of this note~\cite[Appendix~A]{X26}, we gave local John--Nirenberg estimates on Euclidean balls and the sharp dimensional dependence of the global decay rate with prefactor $2$, but we do not present these results here for reasons of length.
+\end{remark}
+
+\noindent{\em Organization of the rest of the paper.}\enspace
+In Section~\ref{sec:algorithm} we first give a description of the algorithm for proving the existence of the subcube $W$ in Theorem~\ref{thm:three} (which in fact provides a way to find such a $W$ in finitely many steps), and in Section~\ref{sec:termination} we show that two bounds on the quantity $L_K$ imply the termination of the algorithm (and hence the existence of such a $W$ in a constructive way). In Section~\ref{sec:bounds} we provide the upper and lower bounds on $L_K$ that are used in Section~\ref{sec:termination} to prove the termination of the algorithm. In Section~\ref{sec:jn} we prove Theorem~\ref{thm:jn} from Theorem~\ref{thm:three} and Corollary~\ref{cor:moments} from Theorem~\ref{thm:jn}. In the Kolmogorov appendix, we record the successive attempts to prove the main results of this paper so that interested readers may see how AI was able to assist in mathematical discovery, as well as its capabilities and limitations.
+
+\section*{Acknowledgments}
+The author is grateful to Paata Ivanisvili for his valuable feedback that improved the exposition of the current paper, as well as for his continued support and encouragement throughout the years. The author is also grateful to Xuan Fang and Tianyu Wang for the email exchanges that inspired his interest in and exploration of this problem, which ultimately led to its resolution.
+
+\section{Selecting a subcube}\label{sec:select}
+In this section, we describe the algorithm (a way to find the subcube $W$ of Theorem~\ref{thm:three} in finitely many steps) and show that the proof of termination, and hence the proof of Theorem~\ref{thm:three}, reduces to two bounds for $L_K$ that we establish in Section~\ref{sec:bounds}. By symmetry and scaling, assume $|E|\leq |F|$ and $Q=[0,1]^n$. For a measurable set $A$ and a cube or rectangle $C$ of positive volume, let $d_A(C)=|A\cap C|/|C|$. Set
+\begin{align*}
+    \lambda=[2^{18}(1+M)]^{-42} \quad \text{and} \quad
+    \sigma=\sigma(M)=\frac{\lambda}{8(1+M)}=2^{-759}(1+M)^{-43}.
+\end{align*}
+
+\subsection{Algorithm C}\label{sec:algorithm}
+We seek a subcube $W$ in which both $E$ and $F$ have density at least $\sigma$. We first test $Q$ itself. If the test fails, we proceed in stages $K=1,2,\ldots$. At each stage we subdivide $Q$ using the primes $2,3,5,7$ in cyclic order. If this does not yield $W$, we subdivide certain parent cubes $P$ anew, omitting the prime first used to subdivide $P$.
+
+In both subdivisions we use the following selection procedure. Fix a measurable set $A$, a threshold $h$ and integers $a_1,\ldots,a_K\geq 2$. Subdivide the given cube into $a_1^n$ congruent subcubes of generation one. For each cube $C$ of generation $j$, select $C$ if $d_A(C)\geq h$. If $d_A(C)<h$ and $j<K$, subdivide $C$ into $a_{j+1}^n$ congruent subcubes of generation $j+1$. All sides are parallel to the coordinate axes. If a selected cube $C$ also satisfies $\min\{d_E(C),d_F(C)\}\geq\sigma$, the algorithm stops with output $W=C$.
+
+\begin{enumerate}
+    \item[\textbf{C1.}] If $d_{E\cup G}(Q)\geq\lambda/2$, the output is $W=Q$, since $d_F(Q)\geq d_E(Q)\geq d_{E\cup G}(Q)/(1+M)\geq 4\sigma$. Otherwise set $K=1$.
+
+    \item[\textbf{C2.}] Apply the selection procedure to $Q$ with $(A,h,a_j)=(E\cup G,\lambda/2,b_j)$, where $(b_1,\ldots,b_4)=(2,3,5,7)$ and $b_{j+4}=b_j$.
+
+    \item[\textbf{C3.}] Let $\LL=\varnothing$. For each cube $P$ subdivided in C2, let $D_P$ be the union of the cubes $C$ with parent $P$ and $d_F(C)\leq 1/2$. If $P$ is of generation $i$, set $b(P)=b_{i+1}$ and $\{p_1,p_2,p_3\}=\{2,3,5,7\}\setminus\{b(P)\}$ with $p_1<p_2<p_3$. Let $(t_j)$ be the dyadic sequence given by
+    \begin{align*}
+        t_{2^m+k}=\frac{2k+1}{2^{m+1}}\quad (m\geq 0,\ 0\leq k<2^m),
+        \qquad (t_j)=(1/2,1/4,3/4,1/8,\ldots).
+    \end{align*}
+    For each $u,v\in\{0,t_1,\ldots,t_K\}$ with $u\leq v$, set $q_j=p_1$ if $t_j\leq u$, $q_j=p_2$ if $u<t_j\leq v$, and $q_j=p_3$ if $v<t_j$. If $D_P\neq\varnothing$, add $(P,(q_1,\ldots,q_K))$ to $\LL$.
+
+    \item[\textbf{C4.}] For each $(P,(q_1,\ldots,q_K))\in\LL$, apply the selection procedure to $P$ with $(A,h,a_j){=}(D_P,\lambda,q_j)$.
+
+    \item[\textbf{C5.}] When $\LL$ is exhausted, set $K\leftarrow K+1$ and repeat C2--C4.
+\end{enumerate}
+
+For each child $C$ used in $D_P$, we have $d_{E\cup G}(C)=1-d_F(C)\geq 1/2\geq\lambda/2$, so C2 selects $C$. For example, if $b(P)=2$ and $K=3$, the two thresholds $u=1/4$ and $v=1/2$ give $(q_1,q_2,q_3)=(5,3,7)$. More generally, $b(P)$ is coprime to $q_1\cdots q_j$. Hence an interior grid point of the original subdivision of $P$ lies strictly inside an interval of each subsequent refinement in that coordinate. For the selection procedure in C2 and C4, see Figure~\ref{fig:algorithm}.
+
+% Figure 1. Algorithm C and the common selection procedure in C2 and C4.
+\begin{figure}[!tbp]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        x=1cm, y=-1cm, >=latex, font=\small,
+        box/.style={draw, align=center, inner xsep=3pt, inner ysep=3pt},
+        test/.style={box, rounded corners=5pt},
+        answer/.style={anchor=west, inner sep=2pt},
+        note/.style={font=\footnotesize, inner sep=1.5pt}
+    ]
+    % Main loop.
+    \node[inner sep=1pt] (start) at (0,0) {Start with $Q$.};
+    \node[test,minimum width=5.0cm] (c1) at (0,.76)
+        {\textbf{C1.} $d_{E\cup G}(Q)$};
+    \node[answer] (done) at (5.05,.76) {$W=Q$};
+    \node[box,minimum width=11.1cm] (c2) at (0,2.03)
+        {\textbf{C2.} Apply the selection procedure to $Q$ with\\
+         $(A,h,a_j)=(E\cup G,\lambda/2,b_j)$, $(b_j)=(2,3,5,7,2,3,5,7,\ldots)$.};
+    \node[test,minimum width=6.7cm] (check2) at (0,3.36)
+        {If some cube $C$ selected in C2 satisfies\\
+         $\min\{d_E(C),d_F(C)\}\geq \sigma$};
+    \node[answer] (out2) at (5.05,3.36) {Let $W$ be one such $C$.};
+    \node[box,minimum width=11.7cm] (c3) at (0,5.05)
+        {\textbf{C3.} Let $\LL=\varnothing$. For each $P$ subdivided in C2, let $D_P$ be the union of the cubes $C$\\
+         with parent $P$ and $d_F(C)\leq 1/2$. If $D_P\neq\varnothing$, add $(P,(q_1,\ldots,q_K))$ to $\LL$\\
+         for each sequence given for $P$ in \S\ref{sec:select}, step C3.};
+    \node[test,minimum width=6.4cm] (c4) at (0,6.64) {\textbf{C4.} $\LL$};
+    \node[box,minimum width=2.6cm] (c5) at (-6.90,6.64)
+        {\textbf{C5.} $K\leftarrow K+1$.\\Repeat C2.};
+    \node[box,minimum width=9.2cm] (choose) at (0,7.95)
+        {Choose $(P,(q_1,\ldots,q_K))\in\LL$.\\
+         $\LL\leftarrow\LL\setminus\{(P,(q_1,\ldots,q_K))\}$.};
+    \node[box,minimum width=8.1cm] (refine) at (0,9.28)
+        {Apply the selection procedure to $P$ with\\
+         $(A,h,a_j)=(D_P,\lambda,q_j)$.};
+    \node[test,minimum width=6.7cm] (check4) at (0,10.78)
+        {If some cube $C$ selected for\\
+         $(P,(q_1,\ldots,q_K))$ satisfies\\
+         $\min\{d_E(C),d_F(C)\}\geq\sigma$};
+    \node[answer] (out4) at (5.05,10.78) {Let $W$ be one such $C$.};
+    \draw[->] (start) -- (c1);
+    \draw[->] (c1) -- node[note,above] {$\geq\lambda/2$} (done);
+    \draw[->] (c1) -- node[note,right] {$<\lambda/2$. Set $K=1$.} (c2);
+    \draw[->] (c2) -- (check2);
+    \draw[->] (check2) -- node[note,above] {then} (out2);
+    \draw[->] (check2) -- node[note,right] {otherwise} (c3);
+    \draw[->] (c3) -- (c4);
+    \draw[->] (c4) -- node[note,above] {$\LL=\varnothing$} (c5);
+    \draw[->] (c5.north) |- (c2.west);
+    \draw[->] (c4) -- node[note,right] {$\LL\neq\varnothing$} (choose);
+    \draw[->] (choose) -- (refine);
+    \draw[->] (refine) -- (check4);
+    \draw[->] (check4) -- node[note,above] {then} (out4);
+    \draw[->] (check4.west) -- (-5.05,10.78) -- node[note,left] {otherwise}
+        (-5.05,7.18) -- (-1.85,7.18) -- ([xshift=-1.85cm]c4.south);
+
+    % Selection procedure.
+    \node[font=\bfseries] at (0,12.15) {Selection of subcubes};
+    \node[align=center,inner sep=1pt] (substart) at (0,12.90)
+        {Subdivide the given cube into $a_1^n$ congruent subcubes.\\
+         For each of these subcubes $C$, set $j=1$.};
+    \node[test,minimum width=2.9cm] (density) at (-1.35,13.87) {$d_A(C)$};
+    \node[box,minimum width=4.86cm] (select) at (4.6,13.87) {Select $C$.};
+    \node[test,minimum width=2.2cm] (depth) at (-1.35,14.98) {$j$};
+    \node[box,minimum width=4.0cm] (leave) at (4.6,14.98) {$C$ is unselected.};
+    \node[box,minimum width=10.55cm] (divide) at (-1.35,16.25)
+        {Subdivide $C$ into $a_{j+1}^n$ congruent subcubes.};
+    \draw[->] ([xshift=-1.35cm]substart.south) -- (density.north);
+    \draw[->] (density) -- node[note,above] {$\geq h$} (select);
+    \draw[->] (density) -- node[note,right] {$<h$} (depth);
+    \draw[->] (depth) -- node[note,above] {$j=K$} (leave);
+    \draw[->] (depth) -- node[note,right] {$j<K$} (divide);
+    \draw[->] (divide.west) -- (-7.52,16.25) -- node[note,right,align=left]
+        {For each subcube $C$\\$j\leftarrow j+1$} (-7.52,13.87) -- (density.west);
+    \end{tikzpicture}%
+    }
+    \caption{Algorithm C. In the selection procedure a cube $C$ of generation $j$ is subdivided precisely when $d_A(C)<h$ and $j<K$. The output $W$ is $Q$ in C1 or a selected cube $C$ satisfying $\min\{d_E(C),d_F(C)\}\geq\sigma$ in C2 or C4.}
+    \label{fig:algorithm}
+\end{figure}
+
+\subsection{Termination}\label{sec:termination}
+Let $J_E$ be the first level at which a union $U$ of cubes in the full cyclic grid satisfies $|E\mathbin{\triangle} U|\leq |E|/16$. Such a level exists since the grid mesh tends to zero and finite unions of grid cubes approximate $E$ in measure.
+
+Fix a stage $K$. To define $L_K$, carry out C2 and C4 through generation $K$ even when a selected cube satisfies the inequality for $W$. For $0\leq i<K$, let $D_i$ be the union of the $D_P$ over parents of generation $i$. Choose two independent uniform points in $(3/4,1)$ and use the smaller and larger as the thresholds in C3 for every parent. They give one of the sequences in C3, since only the comparisons with $t_1,\ldots,t_K$ matter. Denote expectation over these two points by $\langle\cdot\rangle$ and set
+\begin{align}\label{eq:LK}
+    L_K:=\left\langle\sum_{i=0}^{K-1}\sum_W |D_i\cap W|\,d_{E\cup G}(W)\right\rangle,
+\end{align}
+where the inner sum runs over the cubes selected by C4 in the parents of generation $i$ for this choice of thresholds.
+
+\begin{theorem}[Termination of Algorithm C]\label{thm:termination}
+Let $Q,E,F,G,M$ satisfy the hypotheses of Theorem~\ref{thm:three}, with $|E|\leq |F|$. Then Algorithm C returns a subcube $W$ with $\min\{d_E(W),d_F(W)\}\geq\sigma$ by stage
+\begin{align}\label{eq:Kstar}
+    K_*:=\max\left\{J_E,\,3,\,\left\lceil\log_2\big(448n(1+M)\big)\right\rceil\right\}.
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Suppose Algorithm C reaches C5 at $K=K_*$. Lemma~\ref{lem:lower} in Section~\ref{sec:lower} and Lemma~\ref{lem:upper} in Section~\ref{sec:upper} then give
+\begin{align*}
+    \tfrac58|E|\leq L_{K_*}\leq\tfrac12|E|,
+\end{align*}
+contrary to $|E|>0$. Each stage has finitely many parents and at most $\binom{K+2}{2}$ choices of the two thresholds per parent. Thus C1, C2 or C4 gives an output $W$ by stage $K_*$. In C1 both densities are at least $4\sigma$, and the stopping condition in C2 and C4 gives both densities at least $\sigma$.
+\end{proof}
+
+The output $W$ in Theorem~\ref{thm:termination} proves Theorem~\ref{thm:three}.
+
+\section{Bounds for \texorpdfstring{$L_K$}{L\string_K}}\label{sec:bounds}
+In this section we derive the lower and upper bounds for $L_K$ used in the proof of Theorem~\ref{thm:three}.
+
+\subsection{The lower bound for \texorpdfstring{$L_K$}{L\string_K}}\label{sec:lower}
+If C5 is reached at stage $K$, each cube $C$ selected in C2 or C4 satisfies $\min\{d_E(C),d_F(C)\}<\sigma$. We use this inequality to bound $L_K$ from below.
+
+\begin{lemma}\label{lem:lower}
+Let $K\geq K_*$. If Algorithm C reaches C5 at stage $K$, then $L_K\geq 5|E|/8$.
+\end{lemma}
+
+\begin{proof}
+Choose a union $U$ of generation-$J_E$ cubes with $|E\mathbin{\triangle} U|\leq |E|/16$. Every point outside the cubes selected by C2 lies, up to grid faces, in an unselected generation-$K$ cube $C$. There $d_E(C)\leq d_{E\cup G}(C)<\lambda/2\leq 1/2$. Since $K\geq J_E$, each such $C$ lies in $U$ or outside $U$. In the first case $|E\cap C|\leq |C\setminus E|$. In the second case $E\cap C\subseteq E\setminus U$. Thus the part of $E$ outside the selected cubes has volume at most $|U\setminus E|+|E\setminus U|=|E\mathbin{\triangle}U|$.
+
+Fix the thresholds in C4 and a child $C$ occurring in $D_P$. A generation-$K$ refinement cube has side length at most $2^{-K}$ times the side of $P$, hence at most $7\cdot 2^{-K}$ times the side of $C$. Outside the strip of this width along the faces of $C$, the refinement cube lies in $C$ and has $D_P$-density one. Either it or an ancestor is selected. The $D_i$ are disjoint and $|D_i|\leq 2|D_i\cap(E\cup G)|$. Thus the part of the $D_i$ outside the cubes selected by C4 has volume at most $14n2^{-K}\sum_i|D_i|\leq 28n2^{-K}|E\cup G|$.
+
+For a cube $W$ selected by C4, $d_{E\cap D_i}(W)-d_{D_i}(W)d_{E\cup G}(W)$ is at most $d_E(W)$. It is also at most $d_{D_i}(W)d_F(W)\leq d_F(W)$, since $d_{E\cap D_i}(W)\leq d_{D_i}(W)$ and $1-d_{E\cup G}(W)=d_F(W)$. The difference is therefore less than $\sigma$. A cube $C$ selected by C2 outside the $D_i$ has $d_F(C)>1/2$, so $d_E(C)<\sigma$. For these $C$ we have $(\lambda/2)|C|\leq |C\cap(E\cup G)|$, and for each $i$ we have $\lambda\sum_W|W|\leq |D_i|\leq 2|D_i\cap(E\cup G)|$. Since the $C$ and the $D_i$ are disjoint, the sum of the errors on the $C$ and the $W$ is at most $(2\sigma/\lambda)|E\cup G|$. Averaging over the thresholds gives
+\begin{align}\label{eq:lower}
+    L_K\geq |E|-|E\mathbin{\triangle} U|-\left(\frac{2\sigma}{\lambda}+28n2^{-K}\right)|E\cup G|.
+\end{align}
+Since $|E\cup G|\leq(1+M)|E|$ and $2^K\geq 448n(1+M)$, the three losses are at most $|E|/16$, $|E|/4$ and $|E|/16$, respectively.
+\end{proof}
+
+\subsection{The upper bound for \texorpdfstring{$L_K$}{L\string_K}}\label{sec:upper}
+This subsection is devoted to proving the following upper bound for $L_K$. The proof is based on Propositions~\ref{prop:endpoints}--\ref{prop:pairs}.
+
+\begin{lemma}\label{lem:upper}
+Let $K\geq 3$. If $d_{E\cup G}(Q)<\lambda/2$, then
+\begin{align}\label{eq:upper}
+    L_K\leq 2^{17}\lambda^{1/42}|E\cup G|\leq \tfrac12|E|.
+\end{align}
+\end{lemma}
+
+For each cube $W$ selected by C4 in a parent $P$, write its $E\cup G$-density as the sum of $d_{E\cup G}(P)$ and $d_{E\cup G}(W)-d_{E\cup G}(P)$. The first term is less than $\lambda/2$, since C2 subdivided $P$. To bound the second term, we use a partition of $P$ into rectangles.
+
+In each coordinate of $P$ subdivide an interval only if its interior contains a grid point of the original $b(P)$-division of that coordinate. Each resulting rectangle is a union of refinement cubes. An interval which receives no further subdivision lies within one original coordinate cell. Since $D_i\cap P$ is a union of original children, all the cubes in a rectangle have the same $D_i$-density. Their ancestors at each earlier round also have equal densities. Consequently, if C4 selects one of these cubes, it selects all of them. If $R$ ranges over the rectangles where the density first satisfies $d_{D_i}(R)\geq\lambda$ at the end of a round, then
+\begin{align*}
+    L_K=\left\langle\sum_{i,P,R\subseteq P}|R|d_{D_i}(R)d_{E\cup G}(R)\right\rangle.
+\end{align*}
+For the endpoint count, continue this coordinate subdivision through round $K$ in every gen\-er\-a\-tion-$i$ interval, including the intervals of rectangles already selected. Let $\Gamma_i$ be the resulting set of endpoints.
+
+\begin{proposition}[Grid endpoints]\label{prop:endpoints}
+Let $I$ be a level-$\ell$ interval of the cyclic grid and let $m(I)$ count the levels $0\leq i<\min\{K,\ell\}$ with $\Gamma_i\cap I^\circ\neq\varnothing$. Then
+\begin{align}\label{eq:endpoints}
+    \langle m(I)\rangle<2^{29}.
+\end{align}
+\end{proposition}
+
+In the proof of the next estimate, a coefficient supported on an interval $I$ occurs at most $1+m(I)$ times.
+
+\begin{proposition}[Orthogonality of the partitions]\label{prop:orth}
+Let $R$ range over the selected rectangles in each parent $P$. Then
+\begin{align}\label{eq:orth}
+    \left\langle\sum_{i,P,R\subseteq P}|R|\big(d_{E\cup G}(R)-d_{E\cup G}(P)\big)^2\right\rangle
+    \leq 2^{30}|E\cup G|.
+\end{align}
+\end{proposition}
+
+For the other factor in Cauchy--Schwarz, subdivide a refinement cube one coordinate at a time. Between two coordinate subdivisions the cells are rectangles.
+
+\begin{proposition}[Pairs in a rectangle]\label{prop:pairs}
+Let $P$ be a parent and let $S$ be an intermediate rectangle in a refinement of $P$ of positive probability. Let $V$ range over the cubes tiling $S$ at the end of that round. If $B,B'\subseteq S$ are unions of the intersections of $S$ with original children of $P$, then
+\begin{align}\label{eq:pairs}
+    \sum_V\frac{|B\cap V|\,|B'\cap V|}{|V|}
+    \leq |S|\big[d_B(S)d_{B'}(S)\big]^{1/r},\qquad r=\frac{21}{11}.
+\end{align}
+\end{proposition}
+
+For the existence of hypercontractive exponents in greater generality, see \cite{AG76}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:upper}]
+Within a round, consider all intermediate rectangles, including the final cubes. Mark each such rectangle $S$ with $d_{D_i}(S)\geq 2\lambda$ whose ancestors in that round all have density less than $2\lambda$. At the start of the first round, $d_{D_i}(P)\leq 2d_{E\cup G}(P)<\lambda$ by C3, and a later round starts in a cube of density below $\lambda$. A single coordinate division increases density by a factor of at most seven. Thus $2\lambda\leq d_{D_i}(S)\leq 14\lambda$. At the end of the round the unselected cubes in $S$ contain at most $\lambda|S|$ of $D_i$, so the selected cubes contain at least $|D_i\cap S|/2$. Each such cube belongs to only one marked rectangle in its round and is never subdivided in a later round. By disjointness, $\sum_S|D_i\cap S|\leq 2|D_i|$ for each $i$ and split.
+
+Apply Proposition~\ref{prop:pairs} with $B=B'=D_i\cap S$. Since $2/r-1=1/21$, we obtain
+\begin{align*}
+    \sum_{V\subseteq S}|V|d_{D_i}(V)^2
+    \leq |S|d_{D_i}(S)^{2/r}\leq (14\lambda)^{1/21}|D_i\cap S|.
+\end{align*}
+For each selected cube $W$ outside the marked rectangles, $d_{D_i}(W)<2\lambda$. Summing over all selected cubes gives $\sum_W|W|d_{D_i}(W)^2\leq [2(14\lambda)^{1/21}+2\lambda]|D_i|$, which is at most $6\lambda^{1/21}|D_i|$. For each selected rectangle $R$, all the cubes tiling $R$ have density $d_{D_i}(R)$. Thus the same bound holds with $R$ in place of $W$.
+
+As $\sum_i|D_i|\leq 2|E\cup G|$ and $d_{E\cup G}(P)<\lambda/2$, replacing $d_{E\cup G}(R)$ by $d_{E\cup G}(P)$ in $L_K$ contributes at most $\lambda|E\cup G|$. For the difference, Cauchy--Schwarz and Proposition~\ref{prop:orth} give
+\begin{align*}
+    L_K\leq \left[\lambda+\sqrt{12\cdot 2^{30}}\,\lambda^{1/42}\right]|E\cup G|
+    \leq 2^{17}\lambda^{1/42}|E\cup G|.
+\end{align*}
+Now $|E\cup G|\leq (1+M)|E|$ and $2^{17}\lambda^{1/42}(1+M)=1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:endpoints}]
+Both random thresholds lie in $(3/4,1)$. Since $t_1=1/2$, $t_2=1/4$ and $t_3=3/4$, the first three rounds use $p_1$. The resulting coordinate intervals that still contain an original interior cut have length at most one eighth of the side of $P$ and hence contain at most one such cut.
+
+In the first $k$ rounds the multiplicities $(m_1,m_2,m_3)$ of $p_1,p_2,p_3$ determine the whole prefix $q_1,\allowbreak\ldots,q_k$ and the gaps of $\{0,t_1,\ldots,t_k,1\}$ containing the smaller and larger thresholds. If $2^h\leq k+1<2^{h+1}$, all interior multiples of $2^{-h}$ occur among $t_1,\ldots,t_k$. Each gap has length at most $2/(k+1)$, so a uniform point in $(3/4,1)$ lies there with probability at most $8/(k+1)$. Independence and the two possible orders of the thresholds give probability at most $128/(k+1)^2$ for each triple.
+
+If $y\in\Gamma_i\cap I^\circ$ is introduced in round $k$, choose an interior grid point $z$ of the original subdivision in the interval being subdivided. Let $r_i$ be the level-$i$ length and $A=p_1^{m_1}p_2^{m_2}p_3^{m_3}$, with $k=m_1+m_2+m_3$. We have $y=z+ar_i/(b_{i+1}A)$ for an integer $a$ with $0<|a|<49$. Indeed, both points lie in an interval of length at most $7r_i/A$ on a grid of spacing $r_i/(b_{i+1}A)$, and $z$ lies strictly inside it and differs from $y$. Since $b_{i+1}A\mid 210^k$, the endpoint $y$ belongs to the cyclic grid by level $i+4k$. Its presence in $I^\circ$ gives $\ell-i<4k$.
+
+Each $z$ first appears at level $i+1$, so it determines $i$. At most eight level-$\ell$ grid points lie within $2|I|$ of $I$. For $j\geq1$, consider the shell $2^j|I|\leq\dist(z,I)<2^{j+1}|I|$. Here $r_i\geq 2^j|I|$. All such $z$ lie on a common cyclic grid of spacing at least $2^j|I|/7$, since the grids are nested and $b_{i+1}\leq7$. The shell contains at most sixteen such cuts.
+
+For fixed $z,a$ in a shell, the possible products $A$ lie in an interval of ratio at most $1+2^{-j}$, since $y$ varies over $I$. If $k_0$ is the least possible round for these products, then
+\begin{align*}
+    2^k\leq (3/2)7^{k_0}<2^{4k_0},\qquad
+    2^j\leq r_i/|I|\leq 7^{\ell-i}<7^{4k_0}<2^{12k_0}.
+\end{align*}
+When common prime factors of two distinct products are cancelled, the remaining integers still have ratio at most $1+2^{-j}$ and differ by at least one. Both are at least $2^j$. One has no $p_3$ factor, whence $p_1^{|m_1-m_1'|}p_2^{|m_2-m_2'|}\geq 2^j$ and $\max\{|m_1-m_1'|,|m_2-m_2'|\}>j/6$, since $p_1p_2<2^6$. Each pair $(m_1,m_2)$ gives at most one product, since changing only $m_3$ changes $A$ by a factor of at least two. Cover $[0,4k_0]^2$ by at most $(1+24k_0/j)^2\leq1296k_0^2/j^2$ half-open squares of side $j/6$. Each contains at most one pair, of weight at most $128/k_0^2$. There are at most $96$ choices of $a$ and at most sixteen choices of $z$ in each shell. Adding the contribution of the eight nearby grid points gives
+\begin{equation*}
+    8+16\cdot96\cdot165888\sum_{j\geq1}j^{-2}<2^{29}\qquad\text{in \eqref{eq:endpoints}.}\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:orth}]
+Starting at level $i$, subdivide each cyclic interval whose interior meets $\Gamma_i$. The product of the resulting one-dimensional partitions refines every selected rectangle $R$. By Jensen's inequality, the sum for this $i$ is bounded by the squared $L^2$ norm of the difference between the averages of $\one_{E\cup G}$ on this partition and on the full level-$i$ cyclic grid. All endpoints belong to the cyclic grid at level $5K$, so we may first replace the indicator by its averages on this finite grid, which cannot increase its norm.
+
+In one dimension an orthonormal basis for the level-$5K$ step functions consists of the constant and, on each earlier interval, an orthonormal basis of the mean-zero functions constant on its children and vanishing outside it. Both averaging operators are diagonal on the product basis. An averaging operator fixes a nonconstant factor if its supporting interval is subdivided and sends it to zero otherwise. In a nonconstant product choose a factor whose supporting interval $I$ has the greatest level $\ell$ among the nonconstant factors. The two averages agree for $i>\ell$. For $i<\ell$ their difference can be nonzero only when $\Gamma_i\cap I^\circ\neq\varnothing$. The case $i=\ell$ gives at most one additional level. Thus at most $1+m(I)$ levels contribute to this coefficient. By \eqref{eq:endpoints} the average multiplicity is at most $2^{29}+1$. Orthogonality proves \eqref{eq:orth}, since $(2^{29}+1)\|\one_{E\cup G}\|_2^2\leq 2^{30}|E\cup G|$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pairs}]
+We first compare the $L^2$ and $L^r$ norms for two values. For $a,c\geq 0$ and $0\leq\mu\leq 1$ we have
+\begin{align}\label{eq:two}
+    \mu a^2+(1-\mu)c^2-[\mu a^r+(1-\mu)c^r]^{2/r}
+    \leq \frac{2-r}{4}(a-c)^2=\frac{(a-c)^2}{44}.
+\end{align}
+Assume $a\geq c$, put $m=(a+c)/2$, and let $H(t)=[\mu(m+t)^r+(1-\mu)(m-t)^r]^{2/r}$. By differentiation and convexity of $u^{(r-2)/r}$, the second derivative of $H$ is at least $2(r-1)$ for $0\leq t<m$. The function $\mu(m+t)^2+(1-\mu)(m-t)^2$ has second derivative $2$ and agrees with $H$ to first order at zero. Integrating twice to $(a-c)/2$ proves \eqref{eq:two}, with zero endpoints by continuity.
+
+Let $P$ be of generation $i$ and consider round $k$. Normalize the coordinate intervals of $S$ to $[0,1]$. In these coordinates the interior endpoints of the original cells lie on the $b$-grid, $b=b(P)=b_{i+1}$. For a coordinate still to be subdivided, let $U$ average a nonnegative function $y$ constant on the original cells over each of the $p=q_k$ final intervals. Use normalized measure in this coordinate. For a coordinate already divided take $p=1$ and use Jensen's inequality. For the other coordinates we distinguish two cases.
+
+\smallskip
+\noindent{\em Case 1. Later rounds, and all rounds with $b=2$.} After three rounds the side length is at most one eighth of the parent side, so each interval contains at most one interior endpoint of the original grid. This also holds in the first three rounds if $b=2$. If the interval contains no such point, the function is constant there. Otherwise exactly one final interval crosses it, in proportions $j/b,(b-j)/b$ for some $1\leq j<b$. Using the variance on that interval for the two values $a,c$, we get
+\begin{align*}
+    \|Uy\|_2^2=\|y\|_2^2-\frac{j(b-j)}{pb^2}(a-c)^2
+    \leq \|y\|_2^2-\frac{4}{175}(a-c)^2\leq \|y\|_r^2.
+\end{align*}
+Here $j(b-j)\geq b-1$, and $(b-1)/(pb^2)\geq 4/175>1/44$ for all allowed pairs of primes. The last step uses \eqref{eq:two}.
+
+\smallskip
+\noindent{\em Case 2. The first three rounds with $b=3,5,7$.} Here $p_1=2$ and $t_1,t_2,t_3$ lie below both thresholds. Thus $p=2$ and $U$ averages on the two halves. Let $a=\min_j y_j$ and $c=\max_j y_j$ for the nonnegative values on the $b$ equal intervals $I_j$. Adjacent intervals in the same original cell have equal values. If $a=c$, equality holds. Otherwise choose $\mu\in[0,1]$ with $\|y\|_r^r=\mu a^r+(1-\mu)c^r$. Averaging the secant bound for the convex function $u^{2/r}$ on $[a^r,c^r]$ at $u=y_j^r$ gives $\|y\|_2^2\leq \mu a^2+(1-\mu)c^2$. Hence \eqref{eq:two} yields $\|y\|_2^2-\|y\|_r^2\leq (c-a)^2/44$.
+
+Join each $I_j$ to each half $H$ it meets, with positive edge weight $w_{Hj}=|H\cap I_j|$ and values $y_j,u_H=(Uy)|_H$ at the two vertices. The simple path from an interval attaining $a$ to one attaining $c$ uses at most two whole-interval edges of weight $1/b$ and the two middle edges of weight $1/(2b)$. The path is shorter if both intervals are in one half or one is the middle interval. Telescoping and weighted Cauchy--Schwarz along this path give
+\begin{align*}
+    (c-a)^2\leq (b+2b+2b+b)\sum_{H,j}w_{Hj}(y_j-u_H)^2
+    =6b\big(\|y\|_2^2-\|Uy\|_2^2\big),
+\end{align*}
+where the sum is the variance lost on the two halves. Since $6b\leq 42<44$, we obtain $\|Uy\|_2\leq\|y\|_r$.
+
+It remains to pass from one coordinate to the product. Give each coordinate interval of $S$ its normalized measure and let $U$ average on the final cubes $V$. Suppose the estimate holds in the coordinates $x$, and let $y$ be one further coordinate. Applying the estimate to the average $U_x$ in $x$, then Minkowski's integral inequality with $2/r\geq 1$, and finally the one-coordinate estimate for $U_y$ gives
+\begin{align*}
+    \|U_xU_yh\|_{L_y^2(L_x^2)}
+    \leq \|U_yh\|_{L_y^2(L_x^r)}
+    \leq \|U_yh\|_{L_x^r(L_y^2)}
+    \leq \|h\|_{L^r(S)}.
+\end{align*}
+Averaging in $y$ leaves the function constant on each original cell in $x$. Hence induction gives $\|Uh\|_2\leq\|h\|_r$ for every nonnegative $h$ constant on the original cells of $S$. Since $U\one_B=d_B(V)$ on $V$, Cauchy--Schwarz gives
+\begin{equation*}
+    \frac{1}{|S|}\sum_V\frac{|B\cap V|\,|B'\cap V|}{|V|}
+    =\frac{1}{|S|}\int_S(U\one_B)(U\one_{B'})
+    \leq \|\one_B\|_r\|\one_{B'}\|_r
+    =\big[d_B(S)d_{B'}(S)\big]^{1/r}.\qedhere
+\end{equation*}
+\end{proof}
+
+\section{The John--Nirenberg inequality and its corollary}\label{sec:jn}
+For $M>0$, call $\sigma>0$ admissible for $M$ if every partition satisfying the hypotheses of Theorem~\ref{thm:three} has a subcube $W$ with $d_E(W), d_F(W)\geq \sigma$. Set
+\begin{align}\label{eq:admissible}
+c_0:=\sup\{\sigma\log(1+M): M>0,\ \sigma>0\text{ admissible for }M\}.
+\end{align}
+For $t>0$ and $\|f\|_{\BMO(Q)}>0$ we prove the stronger bound
+\begin{align}\label{eq:stronger}
+\frac{|\{x\in Q:|f(x)-f_Q|>t\}|}{|Q|}\leq\min\left\{1,\exp\left[-c_0\left(\frac{t}{\|f\|_{\BMO(Q)}}-1\right)\right]\right\}.
+\end{align}
+Both tail bounds hold with the same constants for $\BMO_p$ by H\"older's inequality on each subcube.
+
+\subsection{Proof of Theorem~\ref{thm:jn}}\label{sec:proof-jn}
+By subtracting $f_Q$ and rescaling, we may assume that $f_Q=0$ and $\|f\|_{\BMO(Q)}\leq 1$. Let $g=|f|$ and $p(v)=|\{x\in Q:g(x)>v\}|/|Q|$. Fix $M>0$ and any admissible density $\sigma$ for this $M$ in Theorem~\ref{thm:three}. With $r=1+M$, $d=1/\sigma$ and $c'=\sigma\log r$, we claim that
+\begin{align}\label{eq:iteration}
+p(v+d)\leq p(v)/r\qquad\text{whenever } p(v)\leq r/(r+1).
+\end{align}
+Take $E=\{g>v+d\}$, $F=\{g\leq v\}$ and $G=\{v<g\leq v+d\}$ in $Q$. Suppose $p(v+d)>p(v)/r$. Then $|E|,|F|>0$, and $|G|/|Q|=p(v)-p(v+d)$. Since $p(v)\leq r/(r+1)$,
+\begin{align*}
+\frac{|G|}{|Q|}<M\frac{p(v)}{r}\leq M\min\{p(v+d),1-p(v)\}.
+\end{align*}
+Theorem~\ref{thm:three} gives a subcube $W$ with $d_E(W),d_F(W)\geq\sigma$. Put $a=|f_W|$. If $a\leq v+d$, by integrating over $E\cap W$ and $F\cap W$ we get
+\begin{align*}
+(|g-a|)_W>\sigma\big[(v+d-a)+(a-v)_+\big]\geq\sigma d=1.
+\end{align*}
+If $a>v+d$, the contribution of $F\cap W$ alone exceeds $\sigma d$. In either case $(|g-a|)_W>1$, contrary to $\big||f|-|f_W|\big|\leq|f-f_W|$ and $(|f-f_W|)_W\leq 1$.
+
+Every admissible $\sigma$ satisfies $d\geq M+2=r+1$. Indeed, divide the interval $[0,M+2]$ into consecutive intervals $E,G,F$ of lengths $1,M,1$. Any subinterval meeting both outer intervals in positive measure contains $G$ up to its endpoints. If the shorter overlap has length $m$, the smaller density is at most $m/(M+2m)\leq 1/(M+2)$. The dimension-independent density $\sigma$ must work on this interval.
+
+Since $g_Q\leq 1$, Markov's inequality gives $p(t)\leq 1/t$. Consequently (\ref{eq:iteration}) applies for $v\geq v_0=1+1/r$. Set $T=v_0+d$. We have $e^{c'(t-1)}\leq t$ on $[1,T]$ by convexity. Indeed there is equality at $1$, and at $T$ we have
+\begin{align*}
+e^{c'(T-1)}=re^{c'/r}\leq r+1\leq T,\qquad
+\frac{c'}{r}=\frac{\log r}{dr}\leq\frac{1}{r+1}\leq\log(1+1/r).
+\end{align*}
+It follows that $p(t)\leq e^{-c'(t-1)}$ for $1\leq t\leq T$. If $t>T$, choose $k\geq1$ with $v_0\leq t-kd\leq T$. Iterating (\ref{eq:iteration}) $k$ times and using $r=e^{c'd}$ gives $p(t)\leq r^{-k}p(t-kd)\leq e^{-c'(t-1)}$.
+
+Taking the supremum of $\sigma\log(1+M)$ over all admissible densities and $M>0$ gives $p(t)\leq e^{-c_0(t-1)}$ for $t>1$. For $t\leq1$ use $p(t)\leq1$. Rescaling gives the refined estimate.
+
+With $x=\log(1+M)$, the choice of $\sigma(M)$ in Section~\ref{sec:select} gives $\sigma(M)\log(1+M)=2^{-759}xe^{-43x}$. This is maximal at $x=1/43$, so $c_0\geq c:=2^{-759}/(43e)$. As $e^c\leq 2$, \eqref{eq:stronger} gives Theorem~\ref{thm:jn}.
+
+\subsection{Proof of Corollary~\ref{cor:moments}}
+The deduction of the moment comparison inequality from the John--Nirenberg inequality is classical (see~\cite[proof of Corollary~3.1.8]{Grafakos14}). Applying the same argument with our dimension-free bound in Theorem~\ref{thm:jn} and using Stirling's formula, we obtain the result.
+
+\section*{Kolmogorov appendix}
+The Kolmogorov appendix records how much effort each question requires of AI, which parts AI struggles with, and where one needs to persist. The following attempts were made by November~29, 2026, with models including GPT-6.2 Astra and GPT-6 Pro. The prompts, replies and any reasoning summaries in the HTML source of a shared conversation can help the reader reconstruct, in part, how the model approached the question: for example, one can get more detailed information than by simply opening the link to the first exchange under ``Logarithmic dependence on dimension'' \mbox{by running}\\
+\resizebox{\linewidth}{!}{\ttfamily curl -fsSL -H \textquotesingle Sec-Fetch-Dest: document\textquotesingle{} -o chat.html https://chatgpt.com/share/6b112f20-9200-83e8-9510-d19f7cafaf6c}
+
+\smallskip
+\noindent{\bf Partial results}\\
+\url{https://chatgpt.com/share/6b112176-cfc4-83e8-b326-00880f09e7fb}
+
+\smallskip
+\noindent{\bf Logarithmic dependence on dimension}\\
+\url{https://chatgpt.com/share/6b112f20-9200-83e8-9510-d19f7cafaf6c}\\
+\url{https://chatgpt.com/share/6b112b97-ab74-83e8-b10a-82eb122dcbb2}
+
+\smallskip
+\noindent{\bf $O(1)$ bound}\\
+\url{https://chatgpt.com/share/6b112d12-8880-83e8-8410-8f23e0af5a85}
+
+The argument for the $O(1)$ bound in the last exchange is considerably more involved than the one we give in this paper.
+
+\begin{thebibliography}{Grafakos14}
+% Allow long GitHub links to break within a commit hash.
+\Urlmuskip=0mu plus 1mu
+\def\UrlBreaks{\do\/\do\.\do\_\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\a\do\b\do\c\do\d\do\e\do\f}
+
+\bibitem[AG76]{AG76}
+        R.~Ahlswede and P.~G\'acs.
+        \newblock Spreading of sets in product spaces and hypercontraction of the Markov operator.
+        \newblock {\em Ann. Probab.}, 4 (1976), 925--939.
+
+\bibitem[BDG22]{BDG22}
+        A.~Burchard, G.~Dafni and R.~Gibara.
+        \newblock \doi{10.1090/tran/8629}{Mean oscillation bounds on rearrangements}.
+        \newblock {\em Trans. Amer. Math. Soc.}, 375 (2022), 4429--4444.
+
+\bibitem[C20]{C20}
+        M.~Cwikel.
+        \newblock \doi{10.1016/j.indag.2020.02.006}{Unions of cubes in $\mathbb R^n$, combinatorics in $\mathbb Z^n$ and the John--Nirenberg and John--Str\"omberg inequalities}.
+        \newblock {\em Indag. Math.}, 31 (2020), 767--790.
+
+\bibitem[CSS11]{CSS11}
+        M.~Cwikel, Y.~Sagher and P.~Shvartsman.
+        \newblock \doi{10.4064/bc95-0-3}{A geometrical/combinatorical question with implications for the John--Nirenberg inequality for BMO functions}.
+        \newblock {\em Banach Center Publ.}, 95 (2011), 45--53.
+
+\bibitem[CSS12]{CSS12}
+        M.~Cwikel, Y.~Sagher and P.~Shvartsman.
+        \newblock \doi{10.1016/j.jfa.2012.04.003}{A new look at the John--Nirenberg and John--Str\"omberg theorems for BMO}.
+        \newblock {\em J. Funct. Anal.}, 263 (2012), 129--166.
+
+\bibitem[D24]{D24}
+        E.~Dobronravov.
+        \newblock \doi{10.1090/proc/16689}{A sharp symmetric integral form of the John--Nirenberg inequality}.
+        \newblock {\em Proc. Amer. Math. Soc.}, 152 (2024), 2087--2101.
+
+\bibitem[GT01]{GT01}
+        D.~Gilbarg and N.~S.~Trudinger.
+        \newblock \doi{10.1007/978-3-642-61798-0}{\emph{Elliptic Partial Differential Equations of Second Order}}.
+        \newblock Classics in Mathematics, Springer, 2001. See \S7.9 and \S8.6.
+
+\bibitem[Grafakos14]{Grafakos14}
+        L.~Grafakos.
+        \newblock \doi{10.1007/978-1-4939-1230-8}{\emph{Modern Fourier Analysis}}.
+        \newblock 3rd ed., Springer, 2014. See Theorem~3.1.6 and Corollary~3.1.8.
+
+\bibitem[HL11]{HL11}
+        Q.~Han and F.~Lin.
+        \newblock \doi{10.1090/cln/001}{\emph{Elliptic Partial Differential Equations}}.
+        \newblock 2nd ed., Courant Lecture Notes in Mathematics 1, Courant Institute and AMS, 2011. See the proof of Theorem~3.5.
+
+\bibitem[ISVZ26]{ISVZ26}
+        P.~Ivanisvili, D.~Stolyarov, V.~Vasyunin and P.~Zatitskii.
+        \newblock \doi{10.4171/MEMS/30}{\emph{Bellman Functions on Simple Non-Convex Domains in the Plane}}.
+        \newblock Memoirs of the European Mathematical Society 30, EMS Press, 2026.
+
+\bibitem[John61]{John61}
+        F.~John.
+        \newblock \doi{10.1002/cpa.3160140316}{Rotation and strain}.
+        \newblock {\em Comm. Pure Appl. Math.}, 14 (1961), 391--413.
+
+\bibitem[JN61]{JN61}
+        F.~John and L.~Nirenberg.
+        \newblock \doi{10.1002/cpa.3160140317}{On functions of bounded mean oscillation}.
+        \newblock {\em Comm. Pure Appl. Math.}, 14 (1961), 415--426.
+
+\bibitem[JL09]{JL09}
+        P.~W.~Jones and T.~M.~Le.
+        \newblock \doi{10.1016/j.acha.2008.08.001}{Local scales and multiscale image decompositions}.
+        \newblock {\em Appl. Comput. Harmon. Anal.}, 26 (2009), 371--394.
+
+\bibitem[K05]{K05}
+        A.~A.~Korenovskii.
+        \newblock \doi{10.1007/s11006-005-0005-3}{Riesz rising sun lemma for several variables and the John--Nirenberg inequality}.
+        \newblock {\em Math. Notes}, 77 (2005), 48--60.
+
+\bibitem[MS13]{MS13}
+        C.~Muscalu and W.~Schlag.
+        \newblock \doi{10.1017/CBO9781139047081}{\emph{Classical and Multilinear Harmonic Analysis}}.
+        \newblock Vol.~I, Cambridge University Press, 2013. See Theorem~7.17.
+
+\bibitem[N26]{N26}
+        Z.~Nie.
+        \newblock \href{https://github.com/GhoulRabbit/john-stromberg-mixed-cube-exponent/blob/a7374c6bb9935a412d6d23dcb56c2de6df3700f1/paper.pdf}{The John--Str\"omberg exponent for dyadic cubes and their ternary descendants}.
+        \newblock Preprint, December 29, 2026.
+        \url{https://github.com/GhoulRabbit/john-stromberg-mixed-cube-exponent/blob/a7374c6bb9935a412d6d23dcb56c2de6df3700f1/paper.pdf}
+
+\bibitem[OS02]{OS02}
+        J.~Ortega-Cerd\`a and K.~Seip.
+        \newblock \href{https://annals.math.princeton.edu/2002/155-3/p03}{Fourier frames}.
+        \newblock {\em Ann. of Math.}, 155 (2002), 789--806.
+
+\bibitem[PTZ26]{PTZ26}
+        Y.~Peng, H.~Tang and Z.~Zheng.
+        \newblock \href{https://hexagonmath.org/pdf/2612.05986v2}{A three-level proof of the dimension-free John--Nirenberg inequality for cubes}.
+        \newblock Hexagon 2612.05986v2 (2026).
+
+\bibitem[S15]{S15}
+        L.~Slavin.
+        \newblock \href{https://arxiv.org/abs/1506.04969}{The John--Nirenberg constant of $\BMO^p$, $1\le p\le2$}.
+        \newblock arXiv:1506.04969 (2015).
+
+\bibitem[SV16]{SV16}
+        L.~Slavin and V.~Vasyunin.
+        \newblock \doi{10.1093/imrn/rnv258}{Inequalities for BMO on $\alpha$-trees}.
+        \newblock {\em Int. Math. Res. Not.}, 2016, no.~13, 4078--4102.
+
+\bibitem[SZ21]{SZ21}
+        L.~Slavin and P.~Zatitskii.
+        \newblock \doi{10.1512/iumj.2021.70.8736}{Dimension-free estimates for semigroup BMO and $A_p$}.
+        \newblock {\em Indiana Univ. Math. J.}, 70 (2021), 2677--2692.
+
+\bibitem[Sov26]{Sov26}
+        \O.~S\texto vik.
+        \newblock \href{https://github.com/Oisov/math-preprints/blob/bf46d9018126eab1da079e2175cedd0b20baf8c1/papers/john-nirenberg-cubes-and-balls.pdf}{Dimension-free John--Nirenberg inequalities on cubes and their failure on Euclidean balls}.
+        \newblock Preprint, December 12, 2026.
+        \url{https://github.com/Oisov/math-preprints/blob/bf46d9018126eab1da079e2175cedd0b20baf8c1/papers/john-nirenberg-cubes-and-balls.pdf}
+
+\bibitem[Stein93]{Stein93}
+        E.~M.~Stein.
+        \newblock \doi{10.1515/9781400883929}{\emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}}.
+        \newblock Princeton University Press, 1993. See Chapter~IV, \S1.3.
+
+\bibitem[WR20]{WR20}
+        T.~Wang and C.~Rudin.
+        \newblock \href{https://proceedings.mlr.press/v119/wang20q.html}{Bandits for BMO functions}.
+        \newblock {\em Proc. 37th International Conference on Machine Learning}, PMLR 119 (2020), 9996--10006.
+
+\bibitem[W90]{W90}
+        I.~Wik.
+        \newblock \doi{10.1007/BF02387375}{On John and Nirenberg's theorem}.
+        \newblock {\em Ark. Mat.}, 28 (1990), 193--200.
+
+\bibitem[WW26a]{WW26a}
+        H.~Wu and Z.~Wang.
+        \newblock \doi{10.5281/zenodo.25469780}{A dimension-free John--Nirenberg inequality for cubes}.
+        \newblock Zenodo 25469780 (2026).
+
+\bibitem[WW26b]{WW26b}
+        H.~Wu and Z.~Wang.
+        \newblock \doi{10.5281/zenodo.25469629}{A dimension-free John--Nirenberg inequality for cubes}.
+        \newblock Zenodo 25469629 (2026).
+
+\bibitem[X26]{X26}
+        X.~Xie.
+        \newblock \href{https://github.com/XinyuanXie-hub/CubeJohnNirenberg/blob/d6436b287df8c88df735b2ae53d2067fbdb1c14f/docs/john_nirenberg_dimension_independent.pdf}{The John--Nirenberg inequality is dimension-free}.
+        \newblock Preprint, December 3, 2026.\newline
+        \url{https://github.com/XinyuanXie-hub/CubeJohnNirenberg/blob/d6436b287df8c88df735b2ae53d2067fbdb1c14f/docs/john_nirenberg_dimension_independent.pdf}
+
+\end{thebibliography}
+
+\end{document}
