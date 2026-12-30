@@ -4,9 +4,9 @@ project:
   description: >-
     Formalization of Theorems 1 and 2 and the finite-termination
     conclusion of Theorem 8 in the revised manuscript.
-  authors: []
+  authors: ["Xinyuan Xie"]
   license: "Apache-2.0"
-  responsible_maintainers: []
+  responsible_maintainers: ["Xinyuan Xie"]
 
 classification:
   arxiv: ["math.CA"]
