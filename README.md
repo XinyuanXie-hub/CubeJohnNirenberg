@@ -1,6 +1,6 @@
 # The dimension-free John–Nirenberg inequality on cubes
 
-This project formalizes Theorems 1 and 2 and the finite-termination conclusion of Theorem 8 in Xinyuan Xie’s revised manuscript *The John–Nirenberg inequality is dimension-free*. [Revised manuscript (PDF)](https://xinyuanxie-hub.github.io/papers/john_nirenberg_dimension_independent_revised.pdf) · [Repository copy (PDF)](docs/john_nirenberg_dimension_independent_revised.pdf) · [One-page exposition (PDF)](docs/john-nirenberg-exposition.pdf)
+This project formalizes Theorems 1 and 2 and the finite-termination conclusion of Theorem 8 in Xinyuan Xie’s revised manuscript *The John–Nirenberg inequality is dimension-free*. [Revised manuscript (PDF)](https://xinyuanxie-hub.github.io/papers/john_nirenberg_dimension_independent_revised.pdf) · [Repository copy (PDF)](docs/john_nirenberg_dimension_independent_revised.pdf)
 
 ## Mathematical statements
 
