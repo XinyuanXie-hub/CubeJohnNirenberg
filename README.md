@@ -68,3 +68,11 @@ The results of `lake comparator` can be checked through the GitHub workflow prov
 
 
 Note: Here, we use the [“gold standard”](https://lean-lang.org/doc/reference/latest/ValidatingProofs/#validating-comparator) for validating proofs in Lean, and we refer readers to [“Challenges and External Checkers”](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/#lake-comparator) for details on how it works.
+
+## References
+
+The [original draft](https://github.com/XinyuanXie-hub/CubeJohnNirenberg/blob/d6436b287df8c88df735b2ae53d2067fbdb1c14f/docs/john_nirenberg_dimension_independent.pdf) was first made publicly available in this repository on December 3, 2026, at 09:43:08 UTC.
+
+For citation, one may refer to the revised version on arXiv.
+
+> Xinyuan Xie. *The John–Nirenberg inequality is dimension-free*. [arXiv:2612.49131](https://arxiv.org/abs/2612.49131), 2026.
